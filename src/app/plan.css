@@ -1,0 +1,18 @@
+/* The floor plan. It is drawn in pixels from sizes in feet, see components/FloorPlan.tsx. */
+
+.plan svg { display: block; width: 100%; }
+.plan text { fill: var(--ink-2); font: 14px var(--sans); }
+.plan-wall { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.plan-opening { stroke: var(--paper); stroke-width: 2; }
+.plan-piece rect { fill: var(--soft); stroke: var(--ink-3); }
+.plan-table circle { fill: var(--accent-soft); stroke: var(--accent); }
+.plan-table rect, .plan-chair { fill: var(--paper); stroke: var(--ink-3); stroke-width: 0.8; }
+.plan-table text { fill: var(--accent); }
+.plan-high-table { fill: var(--accent-soft); stroke: var(--accent); }
+.plan-table, .plan-high-table, .plan-chair { transition: opacity 0.2s; }
+@starting-style { .plan-table, .plan-high-table, .plan-chair { opacity: 0; } }
+.plan-measure path { fill: none; stroke: var(--ink-3); }
+.plan-measure text { fill: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .plan-table, .plan-high-table, .plan-chair { transition: none; } }
+.space-plan { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.space-plan .segmented { justify-self: start; margin-bottom: 6px; }

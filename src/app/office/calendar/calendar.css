@@ -1,0 +1,42 @@
+/* The month of the hall, and beside it the day that is picked. */
+
+/* The width where the picked day no longer fits beside stands in RoomCalendar too. */
+.calendar { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; align-items: start; }
+
+.month { display: grid; grid-template-columns: repeat(3, minmax(0, 0.92fr)) minmax(0, 1fr) repeat(3, minmax(0, 1.16fr)); margin-top: 14px; }
+.month > b { padding: 0 8px 8px; color: var(--ink-3); font-weight: 450; }
+.day { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 120px; padding: 7px 3px 6px; border-top: 1px solid var(--line); }
+.day[data-quiet] { min-height: 64px; }
+.day-number { position: relative; z-index: 1; padding: 0 6px; pointer-events: none; font-weight: 500; }
+.day[data-past] .day-number, .day[data-outside] .day-number { color: var(--ink-3); font-weight: 400; }
+.day-number[data-today] { color: var(--accent); font-weight: 600; }
+
+.entry { position: relative; z-index: 1; display: block; width: 100%; padding: 5px 6px 6px; border: 1px solid transparent; border-radius: 9px; background: var(--accent-soft); font-size: 14px; line-height: 1.35; text-align: left; }
+.entry b, .entry > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry > span { color: var(--ink-2); }
+.entry em { color: var(--accent); font-style: normal; font-weight: 550; }
+.day[data-past] .entry { background: var(--frame); }
+.entry[data-kind="hold"] { border: 1px dashed var(--accent); background: var(--paper); }
+.entry:hover { border-color: var(--accent); }
+.entry[aria-pressed="true"] { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+/* The rest of a day with a free room is one button. */
+.free { position: absolute; inset: 1px 0 0; padding: 7px 9px; border: 0; border-radius: 9px; background: none; color: transparent; font-size: 14px; text-align: right; display: flex; justify-content: flex-end; align-items: flex-start; }
+.free[data-wanted] { color: var(--accent); font-weight: 550; }
+.free:hover, .free:focus-visible { background: var(--soft); color: var(--ink); }
+.free[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+
+.day-list { display: none; }
+
+@media (max-width: 1360px) {
+  .calendar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .month { display: none; }
+  .day-list { display: grid; margin-top: 8px; }
+  .day-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .day-list li:first-child { border-top: 0; }
+  .day-list li > b { color: var(--ink-3); font-weight: 450; }
+  .day-list .row { padding: 6px 0; }
+  .day-free { display: block; padding: 4px 0; border: 0; background: none; color: var(--accent); text-align: left; }
+}

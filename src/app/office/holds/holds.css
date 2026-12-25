@@ -1,0 +1,26 @@
+/* The hours of the picked hold, and the list of all holds. */
+
+.hold-scene { padding: 24px; }
+.hold-scene header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.hold-scene h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+.hold-scene header p { margin-top: 2px; color: var(--ink-2); }
+.hold-scene > strong { display: block; margin-top: 34px; font-size: 44px; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
+.hold-scene .hour-bar { height: 20px; margin-top: 22px; border-radius: 8px; }
+.hold-scene .hour-bar i { border-radius: 8px; }
+.hold-scene footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; color: var(--ink-3); text-wrap: balance; }
+
+.hold-list { margin-top: 16px; padding: 10px; }
+.hold-list .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 100px; gap: 28px; padding: 11px 14px; }
+.hold-list .row > span + span { font-weight: 400; }
+.hold-list strong { text-align: right; }
+
+@media (max-width: 860px) {
+  .hold-scene { padding: 16px; }
+  .hold-scene header { flex-direction: column; }
+  .hold-scene > strong { margin-top: 20px; font-size: 34px; }
+  .hold-scene footer { font-size: 14px; }
+  .hold-scene footer span:last-child { text-align: right; }
+  .hold-list { padding: 6px; }
+  .hold-list .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 10px; }
+  .hold-list strong { grid-area: 1 / 2; }
+}

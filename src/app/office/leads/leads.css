@@ -1,0 +1,35 @@
+/* The list of leads, and the quote of the chosen one next to the plan of its room. */
+
+/* The width where the quote no longer fits beside stands in LeadBoard too. */
+.leads { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.lead-list { padding: 10px; }
+.lead-list em { font-style: normal; }
+.lead-list [data-waiting] { color: var(--accent); font-weight: 550; }
+
+.lead-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.lead-head h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+.lead-head p { margin-top: 2px; color: var(--ink-2); text-wrap: pretty; }
+.lead-head .actions { flex: none; justify-content: flex-end; }
+.lead-scene { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 18px; }
+.lead-quote { display: grid; gap: 16px; align-content: start; }
+.lead-quote .quote-price strong { font-size: 40px; }
+.lead-room { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.lead-scene blockquote { margin: 4px 0 10px; color: var(--ink-2); }
+.lead-lines { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lead-lines summary { cursor: pointer; color: var(--ink-2); }
+.lead-lines .ledger { display: block; margin-top: 4px; columns: 2; column-gap: 32px; }
+.lead-lines .ledger div { padding: 4px 0; border-top: 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.draft { width: 100%; min-height: 460px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 12px; resize: vertical; line-height: 1.5; }
+
+@media (max-width: 1280px) {
+  .leads { grid-template-columns: 290px minmax(0, 1fr); }
+  .lead-list .row { padding-inline: 10px; }
+  .lead-head { flex-direction: column; gap: 14px; }
+  .lead-scene { grid-template-columns: 284px minmax(0, 1fr); gap: 24px; }
+  .lead-quote .outcome { gap: 0 8px; padding: 14px; }
+}
+@media (max-width: 1100px) {
+  .leads { grid-template-columns: minmax(0, 1fr); }
+  .lead-scene { grid-template-columns: minmax(0, 1fr); }
+  .lead-lines .ledger { columns: 1; }
+}

@@ -1,0 +1,72 @@
+/* Parts that several office screens share. What only one screen has stands next to its page. */
+
+/* ---------- Head and cards ---------- */
+
+.office-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.office-head h1 { font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+/* Next to a title the button is black: blue belongs to the cards. */
+.office-head .btn-primary:not(:disabled) { border-color: var(--ink); background: var(--ink); }
+.office-head p { margin-top: 4px; color: var(--ink-3); }
+
+.card { min-width: 0; padding: 20px 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 1px 3px rgb(21 23 28 / 0.05); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; }
+.card :is(h2, h3) { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* One line of a list: a name with a gray line under it, and a figure on the right. */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px; background: none; text-align: left; }
+.row:hover { background: var(--soft); }
+.row[aria-pressed="true"] { background: var(--accent-soft); }
+.row > span { min-width: 0; font-weight: 550; }
+.row small { display: block; font-weight: 400; }
+.row strong { font-weight: 600; white-space: nowrap; }
+
+/* ---------- One event: the card in short, and the full account in a drawer ---------- */
+
+.panel { display: grid; gap: 18px; }
+.panel h2 { margin-bottom: 4px; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.panel p { overflow-wrap: anywhere; }
+.panel summary { padding: 4px 0; cursor: pointer; color: var(--ink-2); }
+.panel .btn { height: 44px; border-radius: 12px; }
+.panel-actions { display: grid; gap: 8px; }
+.panel-form { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.facts { color: var(--ink-3); }
+/* The drawer already has the name in its head. */
+.drawer .panel header h2, .drawer .lead-head h2 { display: none; }
+
+.income > p { color: var(--ink-2); }
+.income > strong { display: block; font-size: 34px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+.income-bar { display: flex; gap: 2px; height: 16px; margin: 10px 0 12px; overflow: hidden; border-radius: 6px; }
+.income-bar i { flex-basis: 0; }
+.income .hour-bar { margin: 10px 0 12px; }
+.key { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 3px; }
+[data-part="staff"] { background: #6b7182; }
+[data-part="food"] { background: #9ba1b0; }
+[data-part="venue"] { background: #c3c7d1; }
+[data-part="fixed"] { background: #e0e3ea; }
+[data-part="profit"] { background: var(--accent); }
+
+.shifts { margin: 0; padding: 0; border: 0; }
+.shifts legend { margin-bottom: 8px; padding: 0; color: var(--ink-2); }
+/* One line of the time sheet: who, how many, from, to. */
+.shift { display: grid; grid-template-columns: minmax(0, 1fr) 62px 112px 112px; gap: 6px; align-items: center; }
+.shift .input { padding: 0 8px; }
+
+/* ---------- A quote: its price, the sliders and what the venue keeps ---------- */
+
+.quote-price span, .quote-price small { display: block; }
+.quote-price span { color: var(--ink-2); }
+.quote-price strong { display: block; font-size: 34px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+
+.outcome { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 16px; border-radius: 12px; background: var(--accent-soft); transition: background-color 0.2s; }
+.outcome span { display: block; color: var(--ink-2); }
+.outcome strong { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
+.outcome p { grid-column: 1 / -1; margin-top: 12px; }
+.outcome[data-low] { background: var(--loss-soft); }
+.outcome[data-low] strong { color: var(--loss); }
+
+
+@media (max-width: 860px) {
+  .office-head h1 { font-size: 25px; }
+  .card { padding: 16px; }
+  .card-head { flex-wrap: wrap; }
+}

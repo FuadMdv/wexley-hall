@@ -1,0 +1,98 @@
+/* The office home: three figures, the year by month and the quote to decide. */
+
+.home-blocks { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 360px; gap: 16px; min-height: calc(100dvh - 128px); }
+.home-blocks h2 svg { display: inline; margin-right: 10px; color: var(--ink-3); vertical-align: -3px; }
+
+/* ---------- Figures ---------- */
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.figure { display: flex; align-items: center; gap: 13px; padding: 16px; }
+.figure > i { display: grid; place-items: center; flex: none; align-self: start; color: var(--accent); }
+.figure > i svg { width: 22px; height: 22px; }
+.figure[data-loss] > i { color: var(--loss); }
+.figure > div { min-width: 0; }
+.figure h2 { color: var(--ink-2); font-size: 15px; font-weight: 450; }
+.figure strong { font-size: 27px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+.figure p { overflow: hidden; color: var(--ink-3); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- The year by month ---------- */
+
+.year { display: flex; flex-direction: column; padding-bottom: 12px; }
+.year-key { display: flex; gap: 18px; color: var(--ink-2); }
+.year-key li { display: flex; align-items: center; gap: 8px; }
+.year-key li::before { content: ""; width: 11px; height: 11px; border-radius: 4px; background: #dbe7fb; }
+.year-key li:nth-child(2)::before { background: var(--accent); }
+.year-key li:nth-child(3)::before { background: #9cc4fb; }
+.year-lead { color: var(--ink-3); }
+.year-lead strong { margin-right: 10px; color: var(--ink); font-size: 34px; font-weight: 600; line-height: 1.25; letter-spacing: -0.035em; }
+
+.month-chart { display: flex; flex: 1; gap: 14px; min-height: 236px; margin-top: 14px; }
+.month-marks { display: flex; flex-direction: column; justify-content: space-between; margin: -9px 0 20px; color: var(--ink-3); font-size: 14px; }
+.month-columns { display: flex; flex: 1; gap: 14px; }
+.month-columns button { display: flex; flex: 1; flex-direction: column; gap: 8px; align-items: stretch; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: 15px; line-height: 22px; }
+.month-columns [aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.month-plot { position: relative; flex: 1; }
+.month-plot i { position: absolute; right: 0; bottom: 0; left: 0; border-radius: 9px; background: #dbe7fb; }
+.month-plot i + i { background: var(--accent); }
+.month-columns [data-booked] i { background: #f0f4fb; }
+.month-columns [data-booked] i + i { background: #a9cdfc; }
+.month-columns button:hover i:first-child, .month-columns [aria-pressed="true"] i:first-child { background: #cfdffa; }
+.month-tip { position: absolute; z-index: 2; top: 8px; left: calc(100% + 8px); display: none; gap: 2px; width: 168px; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #c8ccd6; font-size: 15px; font-weight: 400; text-align: left; pointer-events: none; }
+.month-tip[data-left] { right: calc(100% + 8px); left: auto; }
+.month-tip > span { display: flex; justify-content: space-between; }
+.month-tip b { color: #fff; font-weight: 550; }
+.month-columns button:is(:hover, :focus-visible) .month-tip { display: grid; }
+
+.year-events { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.year-events h3 { font-size: 16px; }
+.year-events a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.year-events a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.year > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin: 6px -10px 0; }
+.event-row { display: flex; align-items: center; gap: 12px; width: 100%; height: 52px; padding: 0 10px; border: 0; border-radius: 12px; background: none; line-height: 1.3; text-align: left; }
+.event-row:hover { background: var(--soft); }
+.event-row i { display: grid; place-items: center; flex: none; width: 24px; color: var(--ink-3); }
+.event-row span { flex: 1; min-width: 0; }
+.event-row b, .event-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-row strong { font-weight: 550; }
+.event-row > svg { color: var(--ink-3); }
+
+/* ---------- The quote to decide ---------- */
+
+.quote-desk { grid-area: 1 / 2 / 3; display: flex; flex-direction: column; gap: 10px; }
+.pager { display: flex; gap: 6px; }
+.quote-done { display: flex; gap: 9px; padding: 11px 13px; border-radius: 11px; background: var(--accent-soft); }
+.quote-done svg { margin-top: 2px; color: var(--accent); }
+.quote-empty { display: grid; gap: 14px; justify-items: start; }
+.quote-decision { display: flex; flex-direction: column; flex: 1; gap: 18px; }
+.quote-lead h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; }
+.quote-lead p { color: var(--ink-3); }
+.quote-facts li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.quote-facts li:last-child { border-bottom: 1px solid var(--line); }
+.quote-facts svg { color: var(--ink-3); }
+.quote-facts b { margin-left: auto; }
+.quote-trial { display: grid; gap: 16px; margin-block: auto; }
+.quote-total { display: flex; align-items: baseline; justify-content: space-between; color: var(--ink-2); }
+.quote-total strong { color: var(--ink); font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.quote-keep { padding: 16px 18px; border-radius: 14px; background: var(--accent-soft); }
+.quote-keep strong { display: block; font-size: 38px; font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
+.quote-keep[data-low] { background: var(--loss-soft); color: var(--loss); }
+.quote-actions { display: grid; gap: 8px; }
+.quote-actions .btn { height: 46px; border-radius: 12px; }
+
+@media (max-width: 1340px) {
+  .home-blocks { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media (max-width: 1160px) {
+  .home-blocks { grid-template: none / minmax(0, 1fr); min-height: 0; }
+  .quote-desk { grid-area: auto; }
+  .quote-trial { margin-block: 4px; }
+}
+@media (max-width: 860px) {
+  .figures { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .month-chart { gap: 8px; }
+  .month-columns { gap: 5px; }
+  .month-plot i { border-radius: 6px; }
+  .month-columns button { font-size: 14px; }
+  .month-tip { display: none !important; }
+  .year > ul { grid-template-columns: minmax(0, 1fr); }
+}

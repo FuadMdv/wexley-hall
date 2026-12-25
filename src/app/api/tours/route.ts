@@ -1,0 +1,17 @@
+import { TODAY } from "@/lib/clock";
+import { tourForm } from "@/lib/forms";
+import { addLead } from "@/lib/server/customers";
+import { tourDays } from "@/lib/server/public";
+import { problem, readBody } from "@/lib/server/requests";
+import { suggestPackage } from "@/lib/suggest";
+
+export async function POST(request: Request) {
+  const body = await readBody(request, tourForm);
+  if ("error" in body) return body.error;
+  const { contact, type, date, guests, tourDate, tourTime, note } = body.data;
+  if (date <= TODAY) return problem("Please pick an event date in the future.", 400);
+  const day = (await tourDays()).find((item) => item.date === tourDate);
+  if (!day?.times.includes(tourTime)) return problem("This time has just been taken. Please pick another one.", 409);
+  await addLead({ contact, package: suggestPackage({ type, date, guests }), source: "Website", status: "Tour booked", note, tour: { date: tourDate, time: tourTime } });
+  return Response.json({ date: tourDate, time: tourTime }, { status: 201 });
+}

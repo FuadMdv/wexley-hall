@@ -1,0 +1,45 @@
+/* The frame around every office screen: the menu, the person and the space for the page. */
+
+.office {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); height: 100dvh;
+  background: var(--paper); color: var(--ink);
+}
+
+.office-side { display: flex; flex-direction: column; padding: 20px 14px 14px; border-right: 1px solid var(--line); background: var(--frame); overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 26px; font-size: 18px; letter-spacing: -0.01em; }
+.brand b { font-weight: 650; }
+
+.menu { display: grid; gap: 4px; }
+.menu a, .public-link { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 12px; border-radius: 11px; color: var(--ink-2); font-weight: 500; text-decoration: none; }
+.menu a:hover, .public-link:hover { color: var(--ink); background: rgb(21 23 28 / 0.04); }
+.menu a[aria-current="page"] { background: var(--paper); box-shadow: 0 1px 2px rgb(21 23 28 / 0.1); color: var(--ink); font-weight: 600; }
+.menu a[aria-current="page"] svg { color: var(--accent); }
+.menu a span { margin-left: auto; min-width: 24px; padding: 1px 7px; border-radius: 7px; background: #e6e8ee; color: var(--ink); font-size: 14px; font-weight: 600; text-align: center; }
+.public-link { margin-top: auto; }
+
+.person { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line-strong); }
+.person button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px; border: 0; border-radius: 11px; background: none; text-align: left; line-height: 1.3; }
+.person button:hover { background: rgb(21 23 28 / 0.04); }
+.person button > svg { margin-left: auto; color: var(--ink-3); }
+.person i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #e6e8ee; color: var(--ink-2); font-size: 14px; font-style: normal; font-weight: 650; }
+.person b, .person small { display: block; }
+.person-list { position: fixed; inset: auto auto 84px 14px; width: 264px; margin: 0; padding: 6px; border: 1px solid var(--line-strong); border-radius: 17px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 32px rgb(21 23 28 / 0.14); }
+.person-list > p { padding: 8px 8px 6px; color: var(--ink-3); font-size: 14px; }
+
+.office-main { overflow-y: auto; }
+
+@media (max-width: 860px) {
+  .office { display: block; height: auto; min-height: 100dvh; }
+  .office-main { overflow: visible; }
+  .office-side { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .brand { padding: 0; }
+  .public-link { display: none; }
+  .person { margin: 0; padding: 0; border: 0; }
+  .person-now span, .person-now svg { display: none; }
+  .person .person-now { padding: 4px; }
+  .person-list { inset: 62px 12px auto auto; }
+  .menu { position: fixed; inset: auto 0 0; z-index: 6; display: flex; gap: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-strong); background: var(--paper); }
+  .menu a { flex: 1; flex-direction: column; justify-content: center; gap: 3px; height: 52px; padding: 0; font-size: 14px; }
+  .menu a[aria-current="page"] { box-shadow: none; }
+  .menu a span { display: none; }
+}

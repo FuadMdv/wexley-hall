@@ -1,0 +1,48 @@
+/* Profit week by week, then what earns it and the picked event. */
+
+.profit-figure span { margin-left: 6px; color: var(--ink-3); font-size: 16px; font-weight: 400; letter-spacing: 0; }
+.card .profit-figure { font-size: 34px; line-height: 1.2; letter-spacing: -0.03em; }
+.week-chart { position: relative; margin-top: 18px; }
+.week-chart svg { display: block; }
+.week-chart text { fill: var(--ink-3); font-size: 14px; }
+.week-chart line { stroke: var(--line); }
+.column { cursor: pointer; outline: 0; }
+.column rect { fill: #9cc4fb; transition: fill 0.18s; }
+.column:hover rect { fill: #6ea6f5; }
+.column[aria-pressed="true"] rect { fill: var(--accent); }
+.column[data-loss] rect { fill: var(--loss); }
+.column[data-dim] rect { fill: var(--line-strong); }
+.column:focus-visible rect { stroke: var(--ink); stroke-width: 2; }
+.event-tip { position: absolute; z-index: 2; display: grid; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; white-space: nowrap; pointer-events: none; }
+.event-tip[data-left] { transform: translateX(-100%); }
+.event-tip b { font-weight: 600; }
+.event-tip span { font-size: 14px; color: #c8ccd6; }
+.event-tip strong { margin-top: 4px; font-size: 18px; font-weight: 600; }
+
+.profit-below { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; margin-top: 16px; }
+.earners { display: flex; flex-direction: column; }
+.earners table { width: 100%; margin: 10px 0 16px; border-collapse: collapse; }
+.earners th { padding: 0 10px 8px; color: var(--ink-3); font-weight: 400; text-align: left; }
+.earners td { height: 62px; padding: 0 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+.earners :is(th, td):first-child { padding-left: 0; }
+.earners :is(th, td):last-child { padding-right: 0; text-align: right; }
+.earners td small { display: block; }
+.earners td strong { font-weight: 600; }
+.earners tbody tr { cursor: pointer; }
+.earners tbody tr:hover { background: var(--soft); }
+.earners [data-lit] .link { color: var(--accent); }
+.earners meter { display: block; width: 180px; height: 8px; border-radius: 4px; background: var(--soft); appearance: none; }
+.earners meter::-webkit-meter-bar { border: 0; border-radius: 4px; background: var(--context); }
+.earners meter::-webkit-meter-optimum-value { border-radius: 4px; background: var(--accent); }
+.earners meter[data-loss]::-webkit-meter-optimum-value { background: var(--loss); }
+
+@media (max-width: 1160px) {
+  .profit-below { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .profit-figure span { display: block; margin: 2px 0 0; }
+  .earners :is(th, td):nth-last-child(2) { display: none; }
+  .earners meter { width: 90px; }
+  .earners td { white-space: normal; }
+  .earners :is(th, td) { padding-inline: 4px; }
+}
