@@ -24,6 +24,12 @@ export const eventPhotos: Record<EventType, string> = {
   party: "photo-1604668915840-580c30026e5f",
 };
 
-/** Two weddings in a row should not share one photo, so each day of the month has its own turn. */
-const weddingPhotos = [eventPhotos.wedding, photos.hallDinner.src, photos.loft.src, photos.candles.src];
-export const photoOf = (type: EventType, date: string) => (type === "wedding" ? weddingPhotos[Number(date.slice(-2)) % weddingPhotos.length] : eventPhotos[type]);
+/** Two weddings or parties in a row should not share one photo, so each day of the month has its own turn. */
+const TURNS: Partial<Record<EventType, string[]>> = {
+  wedding: [eventPhotos.wedding, photos.hallDinner.src, photos.loft.src, photos.candles.src],
+  party: [photos.courtyard.src, eventPhotos.party],
+};
+export function photoOf(type: EventType, date: string) {
+  const turns = TURNS[type] ?? [eventPhotos[type]];
+  return turns[Number(date.slice(-2)) % turns.length];
+}
