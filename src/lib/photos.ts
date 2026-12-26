@@ -23,3 +23,7 @@ export const eventPhotos: Record<EventType, string> = {
   conference: "photo-1505845753232-f74a87b62db6",
   party: "photo-1604668915840-580c30026e5f",
 };
+
+/** Two weddings in a row should not share one photo, so each day of the month has its own turn. */
+const weddingPhotos = [eventPhotos.wedding, photos.hallDinner.src, photos.loft.src, photos.candles.src];
+export const photoOf = (type: EventType, date: string) => (type === "wedding" ? weddingPhotos[Number(date.slice(-2)) % weddingPhotos.length] : eventPhotos[type]);

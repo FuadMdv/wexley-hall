@@ -8,7 +8,7 @@ import { TODAY } from "@/lib/clock";
 import { monthDay, monthName, monthOf } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { byMonth } from "@/lib/months";
-import { eventPhotos } from "@/lib/photos";
+import { photoOf } from "@/lib/photos";
 import type { EventProfit } from "@/lib/server/profit";
 import { eventTypeNames } from "@/lib/venue";
 import { Drawer } from "../../Drawer";
@@ -60,7 +60,7 @@ export function YearCard({ events }: { events: EventProfit[] }) {
 function EventRow({ event: { name, type, date, profit }, onOpen }: { event: EventProfit; onOpen: () => void }) {
   return (
     <button className="event-row" onClick={onOpen}>
-      <OfficePhoto src={eventPhotos[type]} width={52} height={40} />
+      <OfficePhoto src={photoOf(type, date)} width={52} height={40} />
       <span><b>{name}</b><small>{eventTypeNames[type]}, {monthDay(date)}</small></span>
       <strong className={profit < 0 ? "bad" : undefined}>{usd(profit)}</strong>
       <ChevronRight />

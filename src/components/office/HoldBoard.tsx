@@ -7,7 +7,7 @@ import { longDay, moment, shortDay } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { DEPOSIT } from "@/lib/pricing";
 import { send } from "@/lib/request";
-import { eventPhotos, spacePhotos } from "@/lib/photos";
+import { photoOf, spacePhotos } from "@/lib/photos";
 import type { HoldRow } from "@/lib/server/office";
 import { spaceNames } from "@/lib/venue";
 import { HourBar } from "../HourBar";
@@ -34,7 +34,7 @@ export function HoldBoard({ holds }: { holds: HoldRow[] }) {
         {rows.map((hold) => (
           <li key={hold.id}>
             <button className="card hold-card" aria-pressed={hold.id === chosen.id} onClick={() => setId(hold.id)}>
-              <OfficePhoto src={eventPhotos[hold.package.type]} width={240} height={120} />
+              <OfficePhoto src={photoOf(hold.package.type, hold.package.date)} width={240} height={120} />
               <b>{hold.name}</b>
               <small>{shortDay(hold.package.date)}, {spaceNames[hold.package.space]}</small>
               <span>{stateWords(hold)}<strong>{usd(hold.total)}</strong></span>
