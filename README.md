@@ -21,7 +21,7 @@ Next.js 16, React 19, TypeScript, Zod, Stripe, Postgres (tested with PGlite), Vi
   account; pick a hold to book or release it; pick a free day to hold a room by phone.
 - **Leads**: the quote of each lead with what the venue keeps, next to the floor plan. The guest and discount sliders
   redraw both, and a quote below the margin floor goes to the owner. The contract email is drafted for a person to send.
-- **Holds**: how much is left of the 72 hours of a hold, and the deposits to send back.
+- **Holds**: the room and how much is left of the 72 hours of a hold, and the deposits to send back.
 - **Profit**: the events of each week on top of each other, losses below the line. Pick an event type or a day
   of the week to light its events, and an event for its full account.
 

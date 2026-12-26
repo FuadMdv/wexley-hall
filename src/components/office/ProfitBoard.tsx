@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { addDays, dayKind, monthDay } from "@/lib/dates";
 import { marginOf, percent, usd } from "@/lib/money";
+import { eventPhotos } from "@/lib/photos";
 import { send } from "@/lib/request";
 import type { Period, ProfitReport } from "@/lib/server/office";
 import type { EventProfit } from "@/lib/server/profit";
+import type { EventType } from "@/lib/venue";
 import { Segmented } from "../Field";
 import { EventCard } from "./EventCard";
 import { OfficeHead } from "./OfficeHead";
+import { OfficePhoto } from "./OfficePhoto";
 import { useAction } from "./useAction";
 import { WeekChart } from "./WeekChart";
 
@@ -47,50 +50,47 @@ export function ProfitBoard({ first }: { first: ProfitReport }) {
       />
       {error && <p className="form-error" role="alert">{error}</p>}
 
-      <section className="card">
-        <header className="card-head">
-          <h2 className="profit-figure">{usd(total.profit)} <span>profit, {percent(marginOf(total))} kept from {usd(total.totalIncome)} income</span></h2>
-          <Segmented label="Period" value={period} onChange={openPeriod} options={[{ value: "finished", label: "Finished" }, { value: "ahead", label: "Booked ahead" }]} />
-        </header>
-        <WeekChart events={events} isLit={lit ? belongsTo(lit) : () => true} selected={eventId} onSelect={setEventId} />
-      </section>
+      <div className="profit-top">
+        <section className="card">
+          <header className="card-head">
+            <h2 className="profit-figure">{usd(total.profit)} <span>profit, {percent(marginOf(total))} kept from {usd(total.totalIncome)} income</span></h2>
+            <Segmented label="Period" value={period} onChange={openPeriod} options={[{ value: "finished", label: "Finished" }, { value: "ahead", label: "Booked ahead" }]} />
+          </header>
+          <WeekChart events={events} isLit={lit ? belongsTo(lit) : () => true} selected={eventId} onSelect={setEventId} />
+        </section>
 
-      <div className="profit-below">
-        <Earners report={report} lit={lit} onLight={setLit} />
         <aside className="card"><EventCard id={eventId} onChanged={() => run(async () => setReport(await read(period)))} /></aside>
       </div>
+      <Earners report={report} lit={lit} onLight={setLit} />
     </>
   );
 }
 
-
+/** What an average event keeps, by its type or by its day. */
 function Earners({ report, lit, onLight }: { report: ProfitReport; lit: string | null; onLight: (key: string | null) => void }) {
   const [by, setBy] = useState<"types" | "days">("types");
   const rows: Earner[] = report[by];
-  const largest = Math.max(...rows.map((row) => Math.abs(row.profit / row.events)));
   return (
-    <section className="card earners">
+    <section className="earners">
       <header className="card-head">
         <h2>Profit from an average event</h2>
         <Segmented label="Group by" value={by} onChange={(next) => { setBy(next); onLight(null); }} options={[{ value: "types", label: "Event" }, { value: "days", label: "Day" }]} />
       </header>
-      <table>
-        <thead><tr><th>{by === "types" ? "Event" : "Day"}</th><th colSpan={2}>Average</th><th>Kept</th><th>In all</th></tr></thead>
-        <tbody>
-          {rows.map((row) => {
-            const average = row.profit / row.events;
-            return (
-              <tr key={row.key} data-lit={row.key === lit || undefined} onClick={() => onLight(row.key === lit ? null : row.key)}>
-                <td><button className="link" aria-pressed={row.key === lit}>{row.label}</button><small>{eventCount(row.events)}</small></td>
-                <td><meter value={Math.abs(average) / largest} data-loss={average < 0 || undefined} aria-hidden="true" /></td>
-                <td>{usd(average)}</td>
-                <td>{percent(marginOf(row))}</td>
-                <td><strong>{usd(row.profit)}</strong></td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <ul>
+        {rows.map((row) => {
+          const average = row.profit / row.events;
+          return (
+            <li key={row.key}>
+              <button className="card earner" aria-pressed={row.key === lit} onClick={() => onLight(row.key === lit ? null : row.key)}>
+                {row.key in eventPhotos && <OfficePhoto src={eventPhotos[row.key as EventType]} width={250} height={130} />}
+                <b>{row.label}</b>
+                <strong className={average < 0 ? "bad" : undefined}>{usd(average)}</strong>
+                <small>{eventCount(row.events)}, {percent(marginOf(row))} kept</small>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

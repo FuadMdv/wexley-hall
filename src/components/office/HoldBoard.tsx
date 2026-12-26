@@ -7,15 +7,17 @@ import { longDay, moment, shortDay } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { DEPOSIT } from "@/lib/pricing";
 import { send } from "@/lib/request";
+import { eventPhotos, spacePhotos } from "@/lib/photos";
 import type { HoldRow } from "@/lib/server/office";
 import { spaceNames } from "@/lib/venue";
 import { HourBar } from "../HourBar";
 import { OfficeHead } from "./OfficeHead";
+import { OfficePhoto } from "./OfficePhoto";
 import { useAction } from "./useAction";
 
 const isLive = (hold: HoldRow) => hold.state === "held" || hold.state === "paying";
 
-/** The hold that is picked with its 72 hours, and all the others below. */
+/** The hold that is picked with its room and its 72 hours, and all the others below. */
 export function HoldBoard({ holds }: { holds: HoldRow[] }) {
   // What ends first comes first, and what has ended comes last.
   const rows = [...holds.filter(isLive), ...holds.filter((hold) => !isLive(hold))];
@@ -28,13 +30,14 @@ export function HoldBoard({ holds }: { holds: HoldRow[] }) {
     <>
       <OfficeHead title={live === 1 ? "1 date is on hold" : `${live} dates are on hold`} note={refunds ? `${refunds} ${refunds === 1 ? "deposit" : "deposits"} to send back.` : undefined} />
       {chosen && <HoldScene key={chosen.id} hold={chosen} />}
-      <ul className="card hold-list">
+      <ul className="hold-list">
         {rows.map((hold) => (
           <li key={hold.id}>
-            <button className="row" aria-pressed={hold.id === chosen.id} onClick={() => setId(hold.id)}>
-              <span>{hold.name}<small>{spaceNames[hold.package.space]}, {shortDay(hold.package.date)}</small></span>
-              <span>{stateWords(hold)}</span>
-              <strong>{usd(hold.total)}</strong>
+            <button className="card hold-card" aria-pressed={hold.id === chosen.id} onClick={() => setId(hold.id)}>
+              <OfficePhoto src={eventPhotos[hold.package.type]} width={240} height={120} />
+              <b>{hold.name}</b>
+              <small>{shortDay(hold.package.date)}, {spaceNames[hold.package.space]}</small>
+              <span>{stateWords(hold)}<strong>{usd(hold.total)}</strong></span>
             </button>
           </li>
         ))}
@@ -56,6 +59,7 @@ function HoldScene({ hold }: { hold: HoldRow }) {
   const router = useRouter();
   const { isBusy, error, run } = useAction();
   const { package: chosen } = hold;
+  const room = spacePhotos[chosen.space];
   const decide = (action: "book" | "release" | "refund") => run(async () => {
     await send(`/api/office/holds/${hold.id}`, "POST", { action });
     router.refresh();
@@ -63,24 +67,25 @@ function HoldScene({ hold }: { hold: HoldRow }) {
 
   return (
     <section className="card hold-scene">
-      <header>
-        <div>
+      <OfficePhoto src={room.src} alt={room.alt} width={620} height={400} />
+      <div>
+        <header>
           <h2>{hold.name}</h2>
           <p>{spaceNames[chosen.space]}, {longDay(chosen.date)}, {chosen.guests} guests. {depositWords[hold.deposit]}.</p>
-        </div>
+        </header>
+        <strong>{stateWords(hold)}</strong>
+        <HourBar left={hold.hoursLeft} />
+        <footer>
+          <span>Held since {moment(hold.createdAt)}</span>
+          <span>{isLive(hold) ? "Ends" : "Ended"} {moment(hold.expiresAt)}</span>
+        </footer>
+        {error && <p className="form-error" role="alert">{error}</p>}
         <div className="actions">
           {isLive(hold) && <button className="btn" disabled={isBusy} onClick={() => decide("release")}><X /> Release the date</button>}
           {hold.state === "held" && <button className="btn btn-primary" disabled={isBusy} onClick={() => decide("book")}><Check /> Contract signed, book it</button>}
           {hold.refundDue && <button className="btn btn-primary" disabled={isBusy} onClick={() => decide("refund")}><Undo2 /> Send {usd(DEPOSIT)} back</button>}
         </div>
-      </header>
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <strong>{stateWords(hold)}</strong>
-      <HourBar left={hold.hoursLeft} />
-      <footer>
-        <span>Held since {moment(hold.createdAt)}</span>
-        <span>{isLive(hold) ? "Ends" : "Ended"} {moment(hold.expiresAt)}</span>
-      </footer>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumn, ChevronRight, Gem, PartyPopper, Presentation, Rocket, UtensilsCrossed } from "lucide-react";
+import { ChartColumn, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -8,14 +8,15 @@ import { TODAY } from "@/lib/clock";
 import { monthDay, monthName, monthOf } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { byMonth } from "@/lib/months";
+import { eventPhotos } from "@/lib/photos";
 import type { EventProfit } from "@/lib/server/profit";
-import { eventTypeNames, type EventType } from "@/lib/venue";
+import { eventTypeNames } from "@/lib/venue";
 import { Drawer } from "../../Drawer";
 import { EventPanel } from "../EventPanel";
+import { OfficePhoto } from "../OfficePhoto";
 import { MonthChart } from "./MonthChart";
 
 const FIRST_ROWS = 6;
-const typeIcons = { wedding: Gem, "company-dinner": UtensilsCrossed, launch: Rocket, conference: Presentation, party: PartyPopper } satisfies Record<EventType, unknown>;
 
 /** Income and profit of every month. A month lists its events, and an event opens its full account. */
 export function YearCard({ events }: { events: EventProfit[] }) {
@@ -57,10 +58,9 @@ export function YearCard({ events }: { events: EventProfit[] }) {
 }
 
 function EventRow({ event: { name, type, date, profit }, onOpen }: { event: EventProfit; onOpen: () => void }) {
-  const Icon = typeIcons[type];
   return (
     <button className="event-row" onClick={onOpen}>
-      <i><Icon /></i>
+      <OfficePhoto src={eventPhotos[type]} width={52} height={40} />
       <span><b>{name}</b><small>{eventTypeNames[type]}, {monthDay(date)}</small></span>
       <strong className={profit < 0 ? "bad" : undefined}>{usd(profit)}</strong>
       <ChevronRight />

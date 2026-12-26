@@ -1,4 +1,4 @@
-import type { SpaceId } from "./venue";
+import type { EventType, SpaceId } from "./venue";
 
 /** Unsplash photographs, linked and not stored. The photographers are credited in the footer. */
 export const photos = {
@@ -14,3 +14,12 @@ export const spacePhotos: Record<SpaceId, (typeof photos)[keyof typeof photos]> 
 };
 
 export const photographers = [...new Set(Object.values(photos).map((photo) => photo.by))];
+
+/** What each type of event looks like. Only the office shows these. */
+export const eventPhotos: Record<EventType, string> = {
+  wedding: "photo-1677768061409-3d4fbd0250d1",
+  "company-dinner": "photo-1651313948618-31644c7fec18",
+  launch: "photo-1730134322176-862f1cf9bc9f",
+  conference: "photo-1505845753232-f74a87b62db6",
+  party: "photo-1604668915840-580c30026e5f",
+};
