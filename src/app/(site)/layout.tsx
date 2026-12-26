@@ -16,6 +16,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <Link href="/build">Build your event</Link>
           <Link href="/tour">Book a tour</Link>
         </nav>
+        <Link href="/office" className="office-link">Events office</Link>
       </header>
       <main>{children}</main>
       <footer className="site-foot">
