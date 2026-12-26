@@ -28,7 +28,7 @@ export function OfficeShell({ menu, person, children }: { menu: MenuItem[]; pers
             </Link>
           ))}
         </nav>
-        <Link className="public-link" href="/"><Globe /> Public site</Link>
+        <Link className="public-link" href="/site"><Globe /> Public site</Link>
         {person}
       </aside>
       <main className="office-main">

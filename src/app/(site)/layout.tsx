@@ -10,7 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="site">
       <header className="site-head">
-        <Link className="site-name" href="/"><span className="brand-mark"><Landmark /></span>Wexley Hall</Link>
+        <Link className="site-name" href="/site"><span className="brand-mark"><Landmark /></span>Wexley Hall</Link>
         <nav>
           <Link href="/check">Check a date</Link>
           <Link href="/build">Build your event</Link>
