@@ -65,7 +65,6 @@
 .outcome[data-low] strong { color: var(--loss); }
 
 
-.office-photo { display: block; flex: none; border-radius: 11px; background: var(--context); object-fit: cover; }
 
 @media (max-width: 860px) {
   .office-head h1 { font-size: 25px; }

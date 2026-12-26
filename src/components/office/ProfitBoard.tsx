@@ -3,15 +3,12 @@
 import { useState } from "react";
 import { addDays, dayKind, monthDay } from "@/lib/dates";
 import { marginOf, percent, usd } from "@/lib/money";
-import { eventPhotos } from "@/lib/photos";
 import { send } from "@/lib/request";
 import type { Period, ProfitReport } from "@/lib/server/office";
 import type { EventProfit } from "@/lib/server/profit";
-import type { EventType } from "@/lib/venue";
 import { Segmented } from "../Field";
 import { EventCard } from "./EventCard";
 import { OfficeHead } from "./OfficeHead";
-import { OfficePhoto } from "./OfficePhoto";
 import { useAction } from "./useAction";
 import { WeekChart } from "./WeekChart";
 
@@ -82,7 +79,6 @@ function Earners({ report, lit, onLight }: { report: ProfitReport; lit: string |
           return (
             <li key={row.key}>
               <button className="card earner" aria-pressed={row.key === lit} onClick={() => onLight(row.key === lit ? null : row.key)}>
-                {row.key in eventPhotos && <OfficePhoto src={eventPhotos[row.key as EventType]} width={250} height={130} />}
                 <b>{row.label}</b>
                 <strong className={average < 0 ? "bad" : undefined}>{usd(average)}</strong>
                 <small>{eventCount(row.events)}, {percent(marginOf(row))} kept</small>

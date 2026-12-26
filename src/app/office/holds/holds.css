@@ -1,36 +1,29 @@
 /* The room and the hours of the picked hold, and all holds below. */
 
-.hold-scene { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 10px; }
-.hold-scene > .office-photo { width: 100%; height: clamp(300px, 100dvh - 480px, 460px); }
-.hold-scene > div { display: flex; flex-direction: column; padding: 16px 18px 12px 32px; }
+.hold-scene { padding: 10px; }
+.hold-scene > div { display: flex; flex-direction: column; padding: 16px 18px 12px; }
 .hold-scene h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; }
 .hold-scene header p { margin-top: 6px; color: var(--ink-2); }
-.hold-scene strong { margin-top: auto; padding-top: 20px; font-size: 52px; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
+.hold-scene strong { padding-top: 36px; font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
 .hold-scene .hour-bar { height: 14px; margin-top: 16px; }
 .hold-scene footer { display: flex; justify-content: space-between; gap: 16px; margin: 10px 0 24px; color: var(--ink-3); font-size: 15px; }
 .hold-scene footer span:last-child { text-align: right; }
 
 .hold-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
-.hold-card { display: block; width: 100%; height: 100%; padding: 8px 8px 14px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
+.hold-card { display: block; width: 100%; height: 100%; padding: 16px 12px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
 .hold-card:hover { border-color: #b9c2d3; }
 .hold-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.hold-card .office-photo { width: 100%; height: 104px; margin-bottom: 11px; }
-.hold-card > :not(img) { margin-inline: 6px; }
+.hold-card > * { margin-inline: 6px; }
 .hold-card b { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .hold-card small { display: block; }
 .hold-card span { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 15px; white-space: nowrap; }
 .hold-card strong { font-weight: 600; }
 
 @media (max-width: 1100px) {
-  .hold-scene { grid-template-columns: minmax(0, 1fr); }
-  .hold-scene > .office-photo { height: 220px; }
   .hold-scene > div { padding: 18px 10px 8px; }
 }
 @media (max-width: 860px) {
   .hold-scene strong { font-size: 38px; }
   .hold-scene .actions .btn { flex: 1 1 100%; }
   .hold-list { grid-template-columns: minmax(0, 1fr); }
-  /* On a phone the photo stands beside the words. */
-  .hold-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 8px; }
-  .hold-card .office-photo { grid-row: span 3; height: 88px; margin: 0; }
 }

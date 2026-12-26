@@ -26,7 +26,6 @@
 .earner { display: block; width: 100%; padding: 8px 8px 16px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
 .earner:hover { border-color: #b9c2d3; }
 .earner[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.earner .office-photo { width: 100%; height: 120px; }
 .earner > :not(img) { display: block; margin-inline: 8px; }
 .earner b { margin-top: 12px; font-weight: 550; }
 .earner strong { font-size: 28px; font-weight: 600; letter-spacing: -0.035em; }
@@ -38,6 +37,5 @@
 @media (max-width: 860px) {
   .profit-figure span { display: block; margin: 2px 0 0; }
   .earners ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .earner .office-photo { height: 88px; }
   .earner strong { font-size: 24px; }
 }

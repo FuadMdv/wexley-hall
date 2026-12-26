@@ -8,13 +8,13 @@ The office works from the same calendar and sees what each event really earns.
 
 Next.js 16, React 19, TypeScript, Zod, Stripe, Postgres (tested with PGlite), Vitest.
 
-![The events office: the next events as photos and a quote to send](docs/home.png)
+![The events office: a week of the three rooms and a quote to send](docs/home.png)
 
 ## Screens
 
 **Office** (`/office`, the address opens here; the public site is at `/site`)
 
-- **Home**: the next five events as tall photos, the chosen one with its planned profit, and the quote to send. Below, the profit of the year in three figures, then income and profit by month with the booked months in a lighter blue.
+- **Home**: a week of the three rooms with every event, its guests and its planned profit, and the quote to send. Press an event to open its account. Below, income and profit by month with the booked months in a lighter blue, and three figures of the year.
   A month lists its events, and an event opens its full account. Next to it, the quote for a new lead: try a discount and
   see what you would earn. The owner also answers the quotes that wait for approval here.
 - **Calendar**: the month of the hall. Each event carries its profit. Pick an event for its
@@ -107,4 +107,4 @@ saved at a time. That is enough for a demo. A real customer gets the tables from
   been run, because the project has no keys.
 - The site sends no email. The office opens the contract draft in its own mail and attaches the contract there.
 - Anyone can keep a date for 30 minutes without paying, while the checkout is open. A public site needs a rate limit.
-- Prices, costs, people and companies are invented. Photographs are linked from Unsplash.
+- Prices, costs, people and companies are invented. The photographs of the public site are linked from Unsplash.
