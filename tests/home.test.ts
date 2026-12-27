@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { costLines, incomeLines } from "@/components/office/eventLines";
-import { byMonth } from "@/lib/months";
 import { officeHome } from "@/lib/server/home";
+import { profitReport } from "@/lib/server/office";
 import { people } from "@/lib/server/people";
 import { profitOf } from "@/lib/server/profit";
 import { seedRecords } from "@/lib/server/seed";
@@ -32,15 +32,14 @@ describe("the year by week", () => {
   });
 });
 
-describe("the year by month", () => {
-  it("counts every event once and keeps the months without events", () => {
-    const events = [{ date: "2026-05-09", totalIncome: 500, profit: 200 }, { date: "2026-02-01", totalIncome: 300, profit: -50 }, { date: "2026-05-30", totalIncome: 100, profit: 40 }];
-    expect(byMonth(events).map(({ month, income, profit }) => [month, income, profit])).toEqual([["2026-02", 300, -50], ["2026-03", 0, 0], ["2026-04", 0, 0], ["2026-05", 600, 240]]);
-    expect(byMonth([])).toEqual([]);
-  });
-});
-
 describe("the home", () => {
+  it("lists every booked event that is still to come, the nearest first", async () => {
+    const [{ evenings }, ahead] = await Promise.all([officeHome(nora), profitReport("ahead")]);
+    expect(evenings.map(({ id }) => id).toSorted()).toEqual(ahead.events.map(({ id }) => id).toSorted());
+    expect(evenings.reduce((sum, { profit }) => sum + profit, 0)).toBe(ahead.total.profit);
+    const dates = evenings.map((evening) => evening.package.date);
+    expect(dates).toEqual(dates.toSorted());
+  });
   it("shows the owner the quotes that wait for the owner's word", async () => {
     const waiting = async (person: typeof nora) => (await officeHome(person)).quotes.map(({ drafted }) => drafted.approval);
     expect(await waiting(nora)).toEqual(["not-needed"]);

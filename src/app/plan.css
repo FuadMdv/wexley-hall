@@ -4,11 +4,14 @@
 .plan text { fill: var(--ink-2); font: 14px var(--sans); }
 .plan-wall { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
 .plan-opening { stroke: var(--paper); stroke-width: 2; }
-.plan-piece rect { fill: var(--soft); stroke: var(--ink-3); }
-.plan-table circle { fill: var(--accent-soft); stroke: var(--accent); }
-.plan-table rect, .plan-chair { fill: var(--paper); stroke: var(--ink-3); stroke-width: 0.8; }
-.plan-table text { fill: var(--accent); }
-.plan-high-table { fill: var(--accent-soft); stroke: var(--accent); }
+.plan-piece rect { fill: #eceef2; stroke: none; }
+.plan-piece[data-name="Bar"] rect { fill: var(--ink); }
+.plan-piece[data-name="Bar"]:not([data-thin]) text { fill: #fff; }
+/* Every chair is a guest, so the chairs carry the color. */
+.plan-table circle, .plan-high-table { fill: var(--paper); stroke: #b9c0cd; }
+.plan-table rect, .plan-chair { fill: var(--accent); }
+.plan-table text { fill: var(--ink-2); }
+.plan-high-table { fill: var(--accent); stroke: none; }
 .plan-table, .plan-high-table, .plan-chair { transition: opacity 0.2s; }
 @starting-style { .plan-table, .plan-high-table, .plan-chair { opacity: 0; } }
 .plan-measure path { fill: none; stroke: var(--ink-3); }

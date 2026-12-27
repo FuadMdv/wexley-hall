@@ -10,6 +10,7 @@ import { send } from "@/lib/request";
 import type { HoldRow } from "@/lib/server/office";
 import { spaceNames } from "@/lib/venue";
 import { HourBar } from "../HourBar";
+import { SpacePlan } from "../SpacePlan";
 import { OfficeHead } from "./OfficeHead";
 import { useAction } from "./useAction";
 
@@ -62,7 +63,8 @@ function HoldScene({ hold }: { hold: HoldRow }) {
   });
 
   return (
-    <section className="card hold-scene">
+    <section className="hold-scene">
+      <SpacePlan package={chosen} height={400} />
       <div>
         <header>
           <h2>{hold.name}</h2>
@@ -70,10 +72,7 @@ function HoldScene({ hold }: { hold: HoldRow }) {
         </header>
         <strong>{stateWords(hold)}</strong>
         <HourBar left={hold.hoursLeft} />
-        <footer>
-          <span>Held since {moment(hold.createdAt)}</span>
-          <span>{isLive(hold) ? "Ends" : "Ended"} {moment(hold.expiresAt)}</span>
-        </footer>
+        <small>{isLive(hold) ? "Ends" : "Ended"} {moment(hold.expiresAt)}</small>
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="actions">
           {isLive(hold) && <button className="btn" disabled={isBusy} onClick={() => decide("release")}><X /> Release the date</button>}

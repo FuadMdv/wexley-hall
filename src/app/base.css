@@ -63,7 +63,8 @@ svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.75; }
 .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #000); }
 
 .segmented { display: inline-flex; padding: 3px; border-radius: 11px; background: var(--track); }
-.segmented button { height: 30px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); }
+.segmented { flex: none; }
+.segmented button { white-space: nowrap; height: 30px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); }
 .segmented [aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); color: var(--ink); }
 
 .field { display: block; }

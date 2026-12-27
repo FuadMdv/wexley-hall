@@ -8,15 +8,15 @@ The office works from the same calendar and sees what each event really earns.
 
 Next.js 16, React 19, TypeScript, Zod, Stripe, Postgres (tested with PGlite), Vitest.
 
-![The events office: a week of the three rooms and a quote to send](docs/home.png)
+![The events office: a month of booked events with its profit, and a quote to send](docs/home.png)
 
 ## Screens
 
 **Office** (`/office`, the address opens here; the public site is at `/site`)
 
-- **Home**: a week of the three rooms with every event, its guests and its planned profit, and the quote to send. Press an event to open its account. Below, income and profit by month with the booked months in a lighter blue, and three figures of the year.
-  A month lists its events, and an event opens its full account. Next to it, the quote for a new lead: try a discount and
-  see what you would earn. The owner also answers the quotes that wait for approval here.
+- **Home**: the hall as it would stand for the party that waits for a price. Move the guests and tables come and go, try a
+  discount, and the price and the profit follow. The owner also answers the quotes that wait for approval here. Below are
+  the next booked evenings, each with its own floor plan. An evening opens its full account.
 - **Calendar**: the month of the hall. Each event carries its profit. Pick an event for its
   account; pick a hold to book or release it; pick a free day to hold a room by phone.
 - **Leads**: the quote of each lead with what the venue keeps, next to the floor plan. The guest and discount sliders
