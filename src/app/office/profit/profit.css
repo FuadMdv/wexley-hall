@@ -24,7 +24,7 @@
 .earners h2 { font-size: 18px; font-weight: 600; }
 .earners ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 14px; margin-top: 12px; }
 .earner { display: block; width: 100%; padding: 8px 8px 16px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
-.earner:hover { border-color: #b9c2d3; }
+.earner:hover { border-color: var(--line-strong); }
 .earner[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .earner > :not(img) { display: block; margin-inline: 8px; }
 .earner b { margin-top: 12px; font-weight: 550; }

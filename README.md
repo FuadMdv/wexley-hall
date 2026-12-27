@@ -8,7 +8,7 @@ The office works from the same calendar and sees what each event really earns.
 
 Next.js 16, React 19, TypeScript, Zod, Stripe, Postgres (tested with PGlite), Vitest.
 
-![The events office: a month of booked events with its profit, and a quote to send](docs/home.png)
+![The events office: a quote with its room and its price, the dates on hold, and the profit of each month](docs/home.png)
 
 ## Screens
 
@@ -79,7 +79,7 @@ npm run build
 - The events director sees costs and profit, and enters the real numbers after an event.
 - The owner also sets the margin floor and approves quotes below it. The server refuses to send or book them otherwise.
 
-The home is about profit, so the coordinator starts with the calendar. The person at the bottom of the menu can be changed.
+The home is about profit, so the coordinator starts with the calendar. The person in the top right corner can be changed.
 
 ## No AI here
 

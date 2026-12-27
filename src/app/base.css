@@ -3,21 +3,22 @@
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root {
-  --frame: #f6f7f9;         /* menu, gray areas */
+  --ground: #f3f5fa;        /* behind the white cards of the office */
+  --frame: #f6f7fb;
   --paper: #ffffff;
-  --soft: #f8f9fb;
-  --line: #e7e9ee;
-  --line-strong: #d9dce3;
+  --soft: #f5f7fc;
+  --line: #e6eaf3;
+  --line-strong: #d5dcea;
 
-  --ink: #15171c;
-  --ink-2: #434854;
-  --ink-3: #626877;
-  --track: #eef0f4;         /* behind a row of choices */
-  --context: #d5d8df;       /* marks that are only there to compare with */
+  --ink: #1a2340;
+  --ink-2: #465070;
+  --ink-3: #5b6583;
+  --track: #eaeef7;         /* behind a row of choices */
+  --context: #d3dbeb;       /* marks that are only there to compare with */
 
   /* The one color. */
-  --accent: #1d4ed8;        /* text, icons and the button */
-  --accent-soft: #f0f7ff;
+  --accent: #2460ee;        /* text, icons and the button */
+  --accent-soft: #eaf1ff;
   --loss: #d11f3a;
   --loss-soft: #fff3f4;
   --good: var(--accent);
@@ -47,7 +48,7 @@ svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.75; }
 
 /* ---------- Page ---------- */
 
-.page { max-width: 1360px; margin-inline: auto; padding: 24px 28px 56px; }
+.page { max-width: 1488px; margin-inline: auto; padding: 22px 24px 32px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .link { padding: 0; border: 0; background: none; text-align: left; font-weight: 550; text-decoration: none; }
@@ -55,16 +56,16 @@ svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.75; }
 
 /* ---------- Controls ---------- */
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); font-weight: 500; white-space: nowrap; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 21px; background: var(--paper); font-weight: 500; white-space: nowrap; text-decoration: none; }
 .btn:hover:not(:disabled) { background: var(--soft); }
-.btn-icon { width: 38px; padding: 0; }
+.btn-icon { width: 42px; padding: 0; }
 .btn:disabled { color: var(--ink-3); cursor: not-allowed; }
 .btn-primary:not(:disabled) { border-color: var(--accent); background: var(--accent); color: #fff; }
 .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #000); }
 
-.segmented { display: inline-flex; padding: 3px; border-radius: 11px; background: var(--track); }
+.segmented { display: inline-flex; padding: 3px; border-radius: 19px; background: var(--track); }
 .segmented { flex: none; }
-.segmented button { white-space: nowrap; height: 30px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); }
+.segmented button { white-space: nowrap; height: 32px; padding: 0 15px; border: 0; border-radius: 16px; background: none; color: var(--ink-2); }
 .segmented [aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); color: var(--ink); }
 
 .field { display: block; }
@@ -79,10 +80,10 @@ select.input { appearance: none; padding-right: 34px; background: var(--paper) u
 .slider > span { display: flex; justify-content: space-between; color: var(--ink-2); }
 .slider b { color: var(--ink); font-weight: 600; }
 .slider input { appearance: none; display: block; width: 100%; height: 24px; margin: 6px 0 0; border-radius: 8px; background: none; cursor: pointer; --filled: calc(var(--at) * (100% - 22px) + 11px); }
-.slider input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--filled), var(--line) var(--filled)); }
-.slider input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--filled), var(--line) var(--filled)); }
-.slider input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -7px; border: 6px solid var(--ink); border-radius: 50%; background: var(--paper); }
-.slider input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 6px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.slider input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--filled), var(--line) var(--filled)); }
+.slider input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--filled), var(--line) var(--filled)); }
+.slider input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -7px; border: 6px solid var(--accent); border-radius: 50%; background: var(--paper); }
+.slider input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 6px solid var(--accent); border-radius: 50%; background: var(--paper); }
 
 /* The 72 hours of a hold. */
 .hour-bar { height: 12px; border-radius: 6px; background: var(--line); }

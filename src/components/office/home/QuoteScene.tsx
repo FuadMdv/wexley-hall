@@ -1,9 +1,9 @@
 "use client";
 
-import { Check, Send, X } from "lucide-react";
+import { Check, FileText, Send, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { longDay } from "@/lib/dates";
+import { monthDay } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import type { OpenQuote } from "@/lib/server/home";
 import { capacity, MIN_GUESTS, spaceNames } from "@/lib/venue";
@@ -11,7 +11,6 @@ import { Slider } from "../../Slider";
 import { SpacePlan } from "../../SpacePlan";
 import { DiscountSlider } from "../DiscountSlider";
 import { answerQuote, askOwner, changeQuote, setLeadStatus } from "../leadRequests";
-import { OfficeHead } from "../OfficeHead";
 import { useAction } from "../useAction";
 import { useQuoteTrial } from "../useQuoteTrial";
 
@@ -44,32 +43,35 @@ export function QuoteScene({ open: { lead, dateIsFree, drafted }, isOwner, onDon
   const refuse = () => act(() => answerQuote(lead.id, "refuse", quote.total), `You said no to ${lead.name} at ${usd(quote.total)}.`);
 
   return (
-    <section aria-label="Quote to send">
-      <OfficeHead title={`A quote for ${lead.name}`} note={`${longDay(chosen.date)}, ${spaceNames[chosen.space]}. ${dateIsFree ? "The date is free." : "The date is taken."}`}>
-        <div className="actions">
-          {children}
-          {mayGoOut && <button className="btn btn-primary" disabled={isWaiting} onClick={() => act(markQuoted, sentence)}><Check /> Use this quote</button>}
-          {!mayGoOut && isOwner && approval === "asked" && <button className="btn" disabled={isWaiting} onClick={refuse}><X /> Say no</button>}
-          {!mayGoOut && isOwner && <button className="btn btn-primary" disabled={isWaiting || approval === "refused"} onClick={approve}><Check /> Approve at {change.discountPercent}% off</button>}
-          {!mayGoOut && !isOwner && (
-            <button className="btn btn-primary" disabled={isWaiting || approval !== "needed"} onClick={() => act(() => askOwner(lead.id))}>
-              <Send /> {{ needed: "Ask the owner to approve", asked: "The owner has not answered yet", refused: "The owner said no" }[approval]}
-            </button>
-          )}
-        </div>
-      </OfficeHead>
-      {(error || problem) && <p className="form-error" role="alert">{error || problem}</p>}
-      <div className="scene">
-        <SpacePlan package={chosen} height={400} />
-        <div className="scene-side">
-          <dl>
-            <div><dt>Quote</dt><dd>{usd(quote.total)}</dd></div>
-            <div data-low={!mayGoOut || undefined}><dt>{profit < 0 ? "We lose" : "We earn"}</dt><dd>{usd(Math.abs(profit))}</dd></div>
-          </dl>
+    <>
+      <section className="card quote-room">
+        <header className="card-head">
+          <h2>{spaceNames[chosen.space]}</h2>
+          <span className={dateIsFree ? "quiet" : "bad"}>{monthDay(chosen.date)}, {dateIsFree ? "the date is free" : "the date is taken"}</span>
+        </header>
+        <SpacePlan package={chosen} height={236} />
+        <div className="quote-sliders">
           <Slider label="Guests" shown={String(change.guests)} value={change.guests} min={MIN_GUESTS} max={capacity[chosen.space][chosen.layout]} isDisabled={isBusy} onChange={(guests) => tryChange({ guests })} />
           <DiscountSlider value={change.discountPercent} isDisabled={isBusy} onChange={(discountPercent) => tryChange({ discountPercent })} />
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="quote-card" aria-label="Quote to send">
+        <header><i><FileText /></i>{children}</header>
+        <h2>Quote for {lead.name}</h2>
+        <strong>{usd(quote.total)}</strong>
+        <p><b>{usd(Math.abs(profit))}</b> {profit < 0 ? "is what we lose" : "is what we earn"}</p>
+        {(error || problem) && <p role="alert">{error || problem}</p>}
+        <footer>
+          {mayGoOut && <button className="btn" disabled={isWaiting} onClick={() => act(markQuoted, sentence)}><Check /> Use this quote</button>}
+          {!mayGoOut && isOwner && <button className="btn" disabled={isWaiting || approval === "refused"} onClick={approve}><Check /> Approve at {change.discountPercent}% off</button>}
+          {!mayGoOut && isOwner && approval === "asked" && <button className="btn btn-quiet" disabled={isWaiting} onClick={refuse}><X /> Say no</button>}
+          {!mayGoOut && !isOwner && (
+            <button className="btn" disabled={isWaiting || approval !== "needed"} onClick={() => act(() => askOwner(lead.id))}>
+              <Send /> {{ needed: "Ask the owner", asked: "The owner has not answered", refused: "The owner said no" }[approval]}
+            </button>
+          )}
+        </footer>
+      </section>
+    </>
   );
 }

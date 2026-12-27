@@ -1,48 +1,91 @@
-/* The office home: the room set for the party that waits for a price, and under it the evenings that come next. */
+/* The office home. First row: the room, the quote in blue, the holds. Second row: the money of the year and the next evenings. */
 
-.quote-done { display: flex; gap: 9px; margin-bottom: 14px; padding: 11px 14px; border-radius: 12px; background: var(--accent-soft); }
+.home { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 14px; }
+.home .card { display: flex; flex-direction: column; padding: 16px 22px 20px; }
+.home .card-head > a { padding: 5px 15px; border: 1px solid var(--line-strong); border-radius: 17px; color: var(--accent); font-size: 15px; text-decoration: none; }
+.home .card-head > a:hover { background: var(--accent-soft); }
+.quote-done { grid-column: 1 / -1; display: flex; gap: 9px; padding: 11px 18px; border-radius: 22px; background: var(--paper); }
 .quote-done svg { margin-top: 2px; color: var(--accent); }
-.pager { display: flex; gap: 6px; }
 
-/* ---------- The room ---------- */
+/* ---------- The quote ---------- */
 
-.scene { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 48px; align-items: center; padding: 32px 36px 24px 28px; border-radius: 28px; background: #f3f4f6; }
-.scene-side { display: grid; gap: 22px; }
-.scene-side dl { display: grid; gap: 14px; margin-bottom: 10px; }
-.scene-side dt { color: var(--ink-2); }
-.scene-side dd { font-size: 46px; font-weight: 550; line-height: 1.05; letter-spacing: -0.05em; }
-.scene-side div + div dd { color: var(--accent); }
-.scene-side div[data-low] dd { color: var(--loss); }
-.scene .slider { --line: #dcdfe5; }
+.quote-room { grid-column: span 12; gap: 10px; }
+.quote-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: auto; }
+
+.quote-card { grid-column: span 6; display: flex; flex-direction: column; padding: 20px 22px 22px; border-radius: 24px; background: var(--accent); color: #fff; }
+.quote-card header { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.quote-card header > i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--accent); }
+.pager { display: flex; align-items: center; padding: 3px; border-radius: 20px; background: #fff; color: var(--ink); white-space: nowrap; }
+.pager button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; }
+.pager button:hover:not(:disabled) { background: var(--accent-soft); }
+.pager button:disabled { opacity: 0.3; }
+.quote-card h2 { margin-top: auto; padding-top: 20px; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+.quote-card > strong { margin-top: 6px; font-size: clamp(42px, 3.7vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.05em; }
+.quote-card p { margin-top: 4px; }
+.quote-card footer { display: grid; gap: 8px; margin-top: 22px; }
+.quote-card .btn { height: 46px; padding: 0 12px; border: 0; border-radius: 23px; background: #fff; color: var(--ink); }
+.quote-card .btn:hover:not(:disabled) { background: var(--accent-soft); }
+.quote-card .btn:disabled { opacity: 0.8; }
+.quote-card .btn-quiet { background: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); color: #fff; }
+.quote-card .btn-quiet:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
+
+/* ---------- The holds ---------- */
+
+.holds-left { grid-column: span 6; }
+.holds-left ul { margin-top: 6px; }
+.holds-left li { display: flex; gap: 13px; padding: 18px 0; border-top: 1px solid var(--line); }
+.holds-left li:first-child { border-top: 0; }
+.holds-left li > i { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.holds-left li > div { flex: 1; min-width: 0; line-height: 1.35; }
+.holds-left :is(b, .hold-bar) { display: block; }
+.holds-left small { display: flex; justify-content: space-between; }
+.hold-bar { height: 7px; margin-top: 9px; border-radius: 4px; background: var(--track); }
+.hold-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+
+/* ---------- The money of the year ---------- */
+
+.month-profits { grid-column: span 14; }
+.profit-plot { position: relative; flex: 1; min-height: 150px; margin: 24px 0 26px 46px; }
+.profit-step { position: absolute; left: -46px; font-size: 14px; line-height: 0; color: var(--ink-3); }
+.profit-columns { position: absolute; inset: 0; display: flex; }
+.profit-columns button { position: relative; display: flex; flex: 1; align-items: flex-end; min-width: 0; padding: 0 clamp(3px, 0.8vw, 12px); border: 0; background: none; }
+.profit-columns button > i { position: relative; width: 100%; border-radius: 12px; background: var(--accent-soft); font-style: normal; transition: background 0.15s; }
+.profit-columns [aria-pressed="true"] > i { background: var(--accent); }
+.profit-columns small { position: absolute; top: 100%; right: 0; left: 0; padding-top: 8px; text-align: center; }
+.profit-columns [aria-pressed="true"] small { color: var(--ink); font-weight: 550; }
+.profit-columns span { position: absolute; z-index: 2; bottom: calc(100% + 8px); left: 50%; padding: 6px 13px; border-radius: 13px; background: var(--ink); color: #c9d3ec; font-size: 14px; line-height: 1.35; text-align: left; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.profit-columns span b { display: block; color: #fff; font-size: 16px; }
+.profit-average { position: absolute; right: 0; left: 0; border-top: 1px dashed var(--accent); pointer-events: none; }
 
 /* ---------- The evenings ---------- */
 
-.evenings { margin-top: 26px; }
-.evenings header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-.evenings h2 { font-size: 19px; letter-spacing: -0.02em; }
-.evenings header a { display: flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; }
-.evenings header a:hover { color: var(--ink); }
-.evenings ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.evenings button { display: block; width: 100%; padding: 0; border: 0; background: none; line-height: 1.35; text-align: left; }
-.evening-room { display: block; margin-bottom: 10px; padding: 18px 16px; border-radius: 20px; background: #f3f4f6; transition: background 0.15s; }
-.evenings button:hover .evening-room { background: #e9ebef; }
-.evenings :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.evenings small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: 15px; }
-.evenings em { color: var(--ink); font-style: normal; }
+.evenings { grid-column: span 10; }
+.home .evenings { padding-inline: 12px; }
+.evenings .card-head { padding-inline: 10px; }
+.evenings ul { display: grid; flex: 1; align-content: space-around; margin-top: 4px; }
+.evenings .row { gap: 14px; padding: 5px 10px; border-radius: 16px; line-height: 1.35; }
+.evenings .row > span { flex: 1; }
+.evenings time { display: grid; place-content: center; flex: none; width: 48px; height: 48px; border-radius: 15px; background: var(--accent-soft); color: var(--accent); font-size: 14px; line-height: 1.15; text-align: center; }
+.evenings time b { font-size: 18px; }
 
-@media (max-width: 1300px) {
-  .evenings :is(small, em) { display: block; }
+@media (max-width: 1240px) {
+  .quote-room { grid-column: span 15; }
+  .quote-card { grid-column: span 9; }
+  .holds-left { order: 1; grid-column: 1 / -1; }
+  .holds-left ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; }
+  .holds-left li { border-top: 0; padding-block: 12px 0; }
 }
-@media (max-width: 1160px) {
-  .scene { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px; }
-  .scene-side dl { grid-template-columns: 1fr 1fr; }
-  .evenings ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+
 @media (max-width: 860px) {
-  .office-head:has(+ .scene), .office-head:has(+ .form-error) { flex-direction: column; align-items: stretch; gap: 14px; }
-  .office-head:has(+ .scene) .btn-primary { flex: 1; }
-  .scene { padding: 16px; border-radius: 22px; }
-  .scene-side dd { font-size: 34px; }
-  .evenings ul { gap: 20px 12px; }
-  .evening-room { display: grid; align-items: center; height: 112px; padding: 8px 12px; }
+  .office-head { flex-wrap: wrap; }
+  .home { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home > * { grid-column: 1; }
+  .home .card { padding: 14px 16px 18px; }
+  .quote-card { order: -1; }
+  .quote-card h2 { margin-top: 0; }
+  .quote-sliders { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .profit-plot { flex: none; height: 200px; margin-left: 40px; }
+  .profit-step { left: -40px; }
+  .profit-columns button:nth-child(even) small { visibility: hidden; }
+  .home .evenings { padding-inline: 6px; }
 }

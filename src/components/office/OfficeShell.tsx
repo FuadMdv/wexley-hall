@@ -8,12 +8,12 @@ import type { ReactNode } from "react";
 /** `icon` is a rendered element, so the server layout can pass the menu in. */
 export type MenuItem = { href: string; label: string; icon: ReactNode; count?: number };
 
-/** Menu on the left. On a phone the brand and the person move to the top, and the menu to the bottom. */
+/** One white bar on top with the house, the pages and the person. On a phone the pages move to the bottom. */
 export function OfficeShell({ menu, person, children }: { menu: MenuItem[]; person: ReactNode; children: ReactNode }) {
   const path = usePathname();
   return (
     <div className="office">
-      <aside className="office-side">
+      <header className="office-bar">
         <div className="brand">
           <span className="brand-mark"><Landmark /></span>
           <b>Wexley Hall</b>
@@ -28,9 +28,11 @@ export function OfficeShell({ menu, person, children }: { menu: MenuItem[]; pers
             </Link>
           ))}
         </nav>
-        <Link className="public-link" href="/site"><Globe /> Public site</Link>
-        {person}
-      </aside>
+        <div className="office-bar-end">
+          <Link className="public-link" href="/site" aria-label="Public site" title="Public site"><Globe /></Link>
+          {person}
+        </div>
+      </header>
       <main className="office-main">
         <div className="page">{children}</div>
       </main>

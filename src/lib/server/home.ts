@@ -1,6 +1,7 @@
 import { TODAY } from "../clock";
+import { monthOf } from "../dates";
 import type { Package } from "../venue";
-import { leadDetails, type LeadDetail, type TriedQuote } from "./office";
+import { holdRows, leadDetails, type HoldRow, type LeadDetail, type TriedQuote } from "./office";
 import type { Person } from "./people";
 import { profitOf } from "./profit";
 import { store } from "./store";
@@ -16,11 +17,33 @@ export type Home = {
   /** Every booked event from today on, the nearest first. */
   evenings: Evening[];
   quotes: OpenQuote[];
+  /** Dates that are kept for someone, the one that ends first on top. */
+  holds: HoldRow[];
+  months: MonthProfit[];
 };
 
+export type MonthProfit = { month: string; profit: number; events: number };
+
 export async function officeHome(person: Person): Promise<Home> {
-  const [evenings, quotes] = await Promise.all([bookedEvenings(), openQuotes(person)]);
-  return { evenings, quotes };
+  const [evenings, quotes, holds, months] = await Promise.all([bookedEvenings(), openQuotes(person), liveHolds(), profitByMonth()]);
+  return { evenings, quotes, holds, months };
+}
+
+async function liveHolds(): Promise<HoldRow[]> {
+  const holds = await holdRows();
+  return holds.filter(({ state }) => state === "held" || state === "paying").sort((a, b) => a.hoursLeft - b.hoursLeft);
+}
+
+/** The months of this year with the profit of their events, finished and booked. */
+async function profitByMonth(): Promise<MonthProfit[]> {
+  const { bookings } = await store.read();
+  const booked = bookings.filter((booking) => !booking.cancelled);
+  return Array.from({ length: 12 }, (_, index) => `${TODAY.slice(0, 4)}-${String(index + 1).padStart(2, "0")}`)
+    .map((month) => {
+      const events = booked.filter((booking) => monthOf(booking.package.date) === month);
+      return { month, events: events.length, profit: events.reduce((sum, booking) => sum + profitOf(booking).profit, 0) };
+    })
+    .filter(({ events }) => events > 0);
 }
 
 async function bookedEvenings(): Promise<Evening[]> {

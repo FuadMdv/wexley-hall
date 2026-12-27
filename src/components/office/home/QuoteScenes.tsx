@@ -18,8 +18,9 @@ export function QuoteScenes({ quotes, isOwner }: { quotes: OpenQuote[]; isOwner:
       <QuoteScene key={`${open.lead.id}-${open.lead.quote.total}-${open.drafted.approval}`} open={open} isOwner={isOwner} onDone={setDone}>
         {quotes.length > 1 && (
           <div className="pager">
-            <button className="btn btn-icon" aria-label="Previous quote" disabled={place === 0} onClick={() => setIndex(place - 1)}><ChevronLeft /></button>
-            <button className="btn btn-icon" aria-label="Next quote" disabled={place === quotes.length - 1} onClick={() => setIndex(place + 1)}><ChevronRight /></button>
+            <button aria-label="Previous quote" disabled={place === 0} onClick={() => setIndex(place - 1)}><ChevronLeft /></button>
+            <span>{place + 1} of {quotes.length}</span>
+            <button aria-label="Next quote" disabled={place === quotes.length - 1} onClick={() => setIndex(place + 1)}><ChevronRight /></button>
           </div>
         )}
       </QuoteScene>
