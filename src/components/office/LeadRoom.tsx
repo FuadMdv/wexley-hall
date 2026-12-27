@@ -10,7 +10,6 @@ import { capacity, MIN_GUESTS, spaceNames } from "@/lib/venue";
 import { QuoteLedger } from "../QuoteLedger";
 import { Slider } from "../Slider";
 import { SpacePlan } from "../SpacePlan";
-import { useMedia } from "../useMedia";
 import { ContractDrawer } from "./ContractDrawer";
 import { answerQuote, askOwner, changeQuote, holdForLead, setLeadStatus } from "./leadRequests";
 import { QuoteOutcome } from "./QuoteOutcome";
@@ -25,7 +24,6 @@ export function LeadRoom({ detail, sender, isOwner }: { detail: LeadDetail; send
   const { isBusy, error, run } = useAction();
   const { change, tried, isChanged, isSettled, problem, tryChange } = useQuoteTrial(lead, drafted);
   const [isDrafting, setDrafting] = useState(false);
-  const hasRoomBelow = useMedia("(min-width: 1281px) and (min-height: 860px)");
 
   const isOpen = lead.status !== "Booked" && lead.status !== "Lost";
   // A hold keeps the price it was made with.
@@ -77,7 +75,7 @@ export function LeadRoom({ detail, sender, isOwner }: { detail: LeadDetail; send
         </div>
       </div>
 
-      <details className="lead-lines" open={hasRoomBelow}>
+      <details className="lead-lines">
         <summary>The quote line by line</summary>
         <QuoteLedger quote={quote} />
       </details>
