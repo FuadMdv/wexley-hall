@@ -73,7 +73,7 @@ export function RoomCalendar({ first }: { first: CalendarMonth }) {
         </section>
 
         {selection && (
-          <Beside title={titleOf(selection)} drawerBelow={1360} isPicked={isPicked} onClose={() => setPicked(false)}>
+          <Beside title={titleOf(selection)} drawerBelow={1360} isPicked={isPicked} isBare={"entry" in selection && selection.entry.kind === "hold"} onClose={() => setPicked(false)}>
             {"spot" in selection && <NewHoldPanel key={selection.spot.date} spot={selection.spot} onDone={changed} />}
             {"entry" in selection && selection.entry.kind === "booking" && <EventCard id={selection.entry.id} onChanged={() => void read(data.month).then(setData)} />}
             {"entry" in selection && selection.entry.kind === "hold" && <HoldPanel key={selection.entry.id} entry={selection.entry} onDone={changed} />}

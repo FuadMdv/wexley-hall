@@ -2,32 +2,14 @@
 
 .home { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 14px; }
 .home .card { display: flex; flex-direction: column; padding: 16px 22px 20px; }
-.home .card-head > a { padding: 5px 15px; border: 1px solid var(--line-strong); border-radius: 17px; color: var(--accent); font-size: 15px; text-decoration: none; }
-.home .card-head > a:hover { background: var(--accent-soft); }
 .quote-done { grid-column: 1 / -1; display: flex; gap: 9px; padding: 11px 18px; border-radius: 22px; background: var(--paper); }
 .quote-done svg { margin-top: 2px; color: var(--accent); }
 
 /* ---------- The quote ---------- */
 
 .quote-room { grid-column: span 12; gap: 10px; }
-.quote-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: auto; }
 
-.quote-card { grid-column: span 6; display: flex; flex-direction: column; padding: 20px 22px 22px; border-radius: 24px; background: var(--accent); color: #fff; }
-.quote-card header { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
-.quote-card header > i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--accent); }
-.pager { display: flex; align-items: center; padding: 3px; border-radius: 20px; background: #fff; color: var(--ink); white-space: nowrap; }
-.pager button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; }
-.pager button:hover:not(:disabled) { background: var(--accent-soft); }
-.pager button:disabled { opacity: 0.3; }
-.quote-card h2 { margin-top: auto; padding-top: 20px; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
-.quote-card > strong { margin-top: 6px; font-size: clamp(42px, 3.7vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.05em; }
-.quote-card p { margin-top: 4px; }
-.quote-card footer { display: grid; gap: 8px; margin-top: 22px; }
-.quote-card .btn { height: 46px; padding: 0 12px; border: 0; border-radius: 23px; background: #fff; color: var(--ink); }
-.quote-card .btn:hover:not(:disabled) { background: var(--accent-soft); }
-.quote-card .btn:disabled { opacity: 0.8; }
-.quote-card .btn-quiet { background: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); color: #fff; }
-.quote-card .btn-quiet:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
+.home .blue-card { grid-column: span 6; }
 
 /* ---------- The holds ---------- */
 
@@ -35,7 +17,6 @@
 .holds-left ul { margin-top: 6px; }
 .holds-left li { display: flex; gap: 13px; padding: 18px 0; border-top: 1px solid var(--line); }
 .holds-left li:first-child { border-top: 0; }
-.holds-left li > i { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
 .holds-left li > div { flex: 1; min-width: 0; line-height: 1.35; }
 .holds-left :is(b, .hold-bar) { display: block; }
 .holds-left small { display: flex; justify-content: space-between; }
@@ -70,7 +51,7 @@
 
 @media (max-width: 1240px) {
   .quote-room { grid-column: span 15; }
-  .quote-card { grid-column: span 9; }
+  .home .blue-card { grid-column: span 9; }
   .holds-left { order: 1; grid-column: 1 / -1; }
   .holds-left ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; }
   .holds-left li { border-top: 0; padding-block: 12px 0; }
@@ -79,11 +60,9 @@
 @media (max-width: 860px) {
   .office-head { flex-wrap: wrap; }
   .home { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .home > * { grid-column: 1; }
+  .home > *, .home .blue-card { grid-column: 1; }
   .home .card { padding: 14px 16px 18px; }
-  .quote-card { order: -1; }
-  .quote-card h2 { margin-top: 0; }
-  .quote-sliders { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home .blue-card { order: -1; }
   .profit-plot { flex: none; height: 200px; margin-left: 40px; }
   .profit-step { left: -40px; }
   .profit-columns button:nth-child(even) small { visibility: hidden; }

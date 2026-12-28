@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { CalendarDays, Heart, PartyPopper, Presentation, Rocket, UtensilsCrossed, Wallet } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { addDays, dayKind, monthDay } from "@/lib/dates";
 import { marginOf, percent, usd } from "@/lib/money";
 import { send } from "@/lib/request";
 import type { Period, ProfitReport } from "@/lib/server/office";
 import type { EventProfit } from "@/lib/server/profit";
 import { Segmented } from "../Field";
+import { BlueCard } from "./BlueCard";
 import { EventCard } from "./EventCard";
 import { OfficeHead } from "./OfficeHead";
 import { useAction } from "./useAction";
@@ -48,9 +50,15 @@ export function ProfitBoard({ first }: { first: ProfitReport }) {
       {error && <p className="form-error" role="alert">{error}</p>}
 
       <div className="profit-top">
+        <BlueCard icon={<Wallet />} title={isFinished ? "Profit so far" : "Profit booked ahead"} value={usd(total.profit)}>
+          <dl>
+            <div><dt>Income</dt><dd>{usd(total.totalIncome)}</dd></div>
+            <div><dt>Kept from it</dt><dd>{percent(marginOf(total))}</dd></div>
+          </dl>
+        </BlueCard>
         <section className="card">
           <header className="card-head">
-            <h2 className="profit-figure">{usd(total.profit)} <span>profit, {percent(marginOf(total))} kept from {usd(total.totalIncome)} income</span></h2>
+            <h2>Profit by weekend</h2>
             <Segmented label="Period" value={period} onChange={openPeriod} options={[{ value: "finished", label: "Finished" }, { value: "ahead", label: "Booked ahead" }]} />
           </header>
           <WeekChart events={events} isLit={lit ? belongsTo(lit) : () => true} selected={eventId} onSelect={setEventId} />
@@ -62,6 +70,10 @@ export function ProfitBoard({ first }: { first: ProfitReport }) {
     </>
   );
 }
+
+const ICONS: Record<string, ReactNode> = {
+  wedding: <Heart />, "company-dinner": <UtensilsCrossed />, party: <PartyPopper />, launch: <Rocket />, conference: <Presentation />,
+};
 
 /** What an average event keeps, by its type or by its day. */
 function Earners({ report, lit, onLight }: { report: ProfitReport; lit: string | null; onLight: (key: string | null) => void }) {
@@ -79,6 +91,7 @@ function Earners({ report, lit, onLight }: { report: ProfitReport; lit: string |
           return (
             <li key={row.key}>
               <button className="card earner" aria-pressed={row.key === lit} onClick={() => onLight(row.key === lit ? null : row.key)}>
+                <i className="round">{ICONS[row.key] ?? <CalendarDays />}</i>
                 <b>{row.label}</b>
                 <strong className={average < 0 ? "bad" : undefined}>{usd(average)}</strong>
                 <small>{eventCount(row.events)}, {percent(marginOf(row))} kept</small>

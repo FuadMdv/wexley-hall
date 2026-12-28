@@ -53,18 +53,20 @@ export default async function HomePage() {
       </section>
 
       <section className="wrap weekends">
-        <header>
-          <div>
-            <h2>{freeSaturdays("main-hall").length} of the next {saturdays} Saturdays are free</h2>
-            <p className="lead">The Main Hall, with Fridays on top and Sundays at the bottom.</p>
-          </div>
-          <ul className="year-key">
-            <li><i data-state="free" />Free</li>
-            <li><i data-state="held" />On hold</li>
-            <li><i data-state="booked" />Booked</li>
-          </ul>
-        </header>
-        <WeekendYear days={inRoom("main-hall")} first={nextSaturday("main-hall")} />
+        <div className="sheet">
+          <header>
+            <div>
+              <h2>{freeSaturdays("main-hall").length} of the next {saturdays} Saturdays are free</h2>
+              <p className="lead">The Main Hall, with Fridays on top and Sundays at the bottom.</p>
+            </div>
+            <ul className="year-key">
+              <li><i data-state="free" />Free</li>
+              <li><i data-state="held" />On hold</li>
+              <li><i data-state="booked" />Booked</li>
+            </ul>
+          </header>
+          <WeekendYear days={inRoom("main-hall")} first={nextSaturday("main-hall")} />
+        </div>
       </section>
 
       <section className="wrap visit">

@@ -1,5 +1,6 @@
 import { Landmark } from "lucide-react";
 import Link from "next/link";
+import { SiteNav } from "@/components/site/SiteNav";
 import { photographers } from "@/lib/photos";
 import "./site.css";
 
@@ -11,11 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <div className="site">
       <header className="site-head">
         <Link className="site-name" href="/site"><span className="brand-mark"><Landmark /></span>Wexley Hall</Link>
-        <nav>
-          <Link href="/check">Check a date</Link>
-          <Link href="/build">Build your event</Link>
-          <Link href="/tour">Book a tour</Link>
-        </nav>
+        <SiteNav />
         <Link href="/office" className="office-link">Events office</Link>
       </header>
       <main>{children}</main>

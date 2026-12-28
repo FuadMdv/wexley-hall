@@ -22,8 +22,8 @@ export function RoomSetter({ date }: { date: string }) {
 
   return (
     <section className="wrap setter">
-      <SpacePlan package={chosen} />
-      <div className="setter-side">
+      <div className="sheet"><SpacePlan package={chosen} /></div>
+      <div className="sheet setter-side">
         <h2>Set the Main Hall for your guests</h2>
         <Segmented label="Layout" value={layout} onChange={setLayout} options={LAYOUTS.map((id) => ({ value: id, label: layoutNames[id] }))} />
         <Slider label="Guests" shown={`${guests} of ${most}`} value={guests} min={MIN_GUESTS} max={most} onChange={setGuests} />

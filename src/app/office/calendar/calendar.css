@@ -1,7 +1,7 @@
 /* The month of the hall, and beside it the day that is picked. */
 
 /* The width where the picked day no longer fits beside stands in RoomCalendar too. */
-.calendar { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 16px; align-items: start; }
+.calendar { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
 
 .month { display: grid; grid-template-columns: repeat(3, minmax(0, 0.92fr)) minmax(0, 1fr) repeat(3, minmax(0, 1.16fr)); margin-top: 14px; }
 .month > b { padding: 0 8px 8px; color: var(--ink-3); font-weight: 450; }

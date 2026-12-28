@@ -14,7 +14,7 @@ export function HoldsLeft({ holds }: { holds: HoldRow[] }) {
       <ul>
         {holds.slice(0, SHOWN).map((hold) => (
           <li key={hold.id}>
-            <i><Hourglass /></i>
+            <i className="round"><Hourglass /></i>
             <div>
               <b>{hold.name}</b>
               <small>{monthDay(hold.package.date)} <span>{hold.hoursLeft} h left</span></small>

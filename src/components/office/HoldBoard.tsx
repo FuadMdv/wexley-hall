@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Undo2, X } from "lucide-react";
+import { Check, Hourglass, Undo2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { longDay, moment, shortDay } from "@/lib/dates";
@@ -11,6 +11,7 @@ import type { HoldRow } from "@/lib/server/office";
 import { spaceNames } from "@/lib/venue";
 import { HourBar } from "../HourBar";
 import { SpacePlan } from "../SpacePlan";
+import { BlueCard } from "./BlueCard";
 import { OfficeHead } from "./OfficeHead";
 import { useAction } from "./useAction";
 
@@ -33,6 +34,7 @@ export function HoldBoard({ holds }: { holds: HoldRow[] }) {
         {rows.map((hold) => (
           <li key={hold.id}>
             <button className="card hold-card" aria-pressed={hold.id === chosen.id} onClick={() => setId(hold.id)}>
+              <i className="round"><Hourglass /></i>
               <b>{hold.name}</b>
               <small>{shortDay(hold.package.date)}, {spaceNames[hold.package.space]}</small>
               <span>{stateWords(hold)}<strong>{usd(hold.total)}</strong></span>
@@ -50,7 +52,7 @@ function stateWords(hold: HoldRow) {
 }
 
 const depositWords: Record<HoldRow["deposit"], string> = {
-  none: "No deposit, held by phone", waiting: "Waiting for the deposit", paid: `${usd(DEPOSIT)} deposit paid`, refunded: `${usd(DEPOSIT)} deposit sent back`,
+  none: "None, held by phone", waiting: "Not paid yet", paid: `${usd(DEPOSIT)} paid`, refunded: `${usd(DEPOSIT)} sent back`,
 };
 
 function HoldScene({ hold }: { hold: HoldRow }) {
@@ -63,23 +65,34 @@ function HoldScene({ hold }: { hold: HoldRow }) {
   });
 
   return (
-    <section className="hold-scene">
-      <SpacePlan package={chosen} height={400} />
-      <div>
-        <header>
-          <h2>{hold.name}</h2>
-          <p>{spaceNames[chosen.space]}, {longDay(chosen.date)}, {chosen.guests} guests. {depositWords[hold.deposit]}.</p>
+    <div className="hold-scene">
+      <section className="card">
+        <header className="card-head">
+          <h2>{spaceNames[chosen.space]}</h2>
+          <span className="quiet">{longDay(chosen.date)}, {chosen.guests} guests</span>
         </header>
-        <strong>{stateWords(hold)}</strong>
+        <SpacePlan package={chosen} height={360} />
+      </section>
+      <BlueCard
+        icon={<Hourglass />}
+        title={hold.name}
+        value={stateWords(hold)}
+        actions={
+          <>
+            {hold.state === "held" && <button className="btn" disabled={isBusy} onClick={() => decide("book")}><Check /> Contract signed, book it</button>}
+            {hold.refundDue && <button className="btn" disabled={isBusy} onClick={() => decide("refund")}><Undo2 /> Send {usd(DEPOSIT)} back</button>}
+            {isLive(hold) && <button className="btn btn-quiet" disabled={isBusy} onClick={() => decide("release")}><X /> Release the date</button>}
+          </>
+        }
+      >
         <HourBar left={hold.hoursLeft} />
-        <small>{isLive(hold) ? "Ends" : "Ended"} {moment(hold.expiresAt)}</small>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <div className="actions">
-          {isLive(hold) && <button className="btn" disabled={isBusy} onClick={() => decide("release")}><X /> Release the date</button>}
-          {hold.state === "held" && <button className="btn btn-primary" disabled={isBusy} onClick={() => decide("book")}><Check /> Contract signed, book it</button>}
-          {hold.refundDue && <button className="btn btn-primary" disabled={isBusy} onClick={() => decide("refund")}><Undo2 /> Send {usd(DEPOSIT)} back</button>}
-        </div>
-      </div>
-    </section>
+        <dl>
+          <div><dt>{isLive(hold) ? "Ends" : "Ended"}</dt><dd>{moment(hold.expiresAt)}</dd></div>
+          <div><dt>Quote</dt><dd>{usd(hold.total)}</dd></div>
+          <div><dt>Deposit</dt><dd>{depositWords[hold.deposit]}</dd></div>
+        </dl>
+        {error && <p role="alert">{error}</p>}
+      </BlueCard>
+    </div>
   );
 }

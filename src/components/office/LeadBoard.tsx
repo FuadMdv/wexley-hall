@@ -30,7 +30,7 @@ export function LeadBoard({ leads, sender, isOwner }: { leads: LeadDetail[]; sen
             </li>
           ))}
         </ul>
-        <Beside title={chosen.lead.name} drawerBelow={1100} isPicked={isPicked} onClose={() => setPicked(false)}>
+        <Beside title={chosen.lead.name} drawerBelow={1100} isPicked={isPicked} isBare onClose={() => setPicked(false)}>
           <LeadRoom key={`${chosen.lead.id}-${quote.total}-${chosen.lead.package.guests}-${approval}`} detail={chosen} sender={sender} isOwner={isOwner} />
         </Beside>
       </div>

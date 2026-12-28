@@ -10,6 +10,38 @@
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; }
 .card :is(h2, h3) { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 
+.card-head > a { padding: 5px 15px; border: 1px solid var(--line-strong); border-radius: 17px; color: var(--accent); font-size: 15px; text-decoration: none; }
+.card-head > a:hover { background: var(--accent-soft); }
+
+/* A round icon in front of a line. */
+.round { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+
+/* The one thing to decide on a page: a large figure on blue, and the buttons under it. */
+.blue-card { display: flex; flex-direction: column; padding: 20px 22px 22px; border-radius: 24px; background: var(--accent); color: #fff; }
+.blue-card header { display: flex; align-items: center; justify-content: space-between; min-height: 46px; }
+.blue-card header > i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--accent); }
+.pager { display: flex; align-items: center; padding: 3px; border-radius: 20px; background: #fff; color: var(--ink); white-space: nowrap; }
+.pager button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; }
+.pager button:hover:not(:disabled) { background: var(--accent-soft); }
+.pager button:disabled { opacity: 0.3; }
+.blue-card h2 { margin-top: auto; padding-top: 20px; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+.blue-card > strong { margin-top: 6px; font-size: clamp(42px, 3.7vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.05em; }
+.blue-card p { margin-top: 4px; }
+.blue-card footer { display: grid; gap: 8px; margin-top: 22px; }
+.blue-card .btn { height: 46px; padding: 0 12px; border: 0; border-radius: 23px; background: #fff; color: var(--ink); }
+.blue-card .btn:hover:not(:disabled) { background: var(--accent-soft); }
+.blue-card .btn:disabled { opacity: 0.8; }
+.blue-card .btn-quiet { background: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); color: #fff; }
+.blue-card .btn-quiet:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
+.blue-card .hour-bar { margin-top: 16px; background: rgb(255 255 255 / 0.28); }
+.blue-card .hour-bar i { background: #fff; }
+.blue-card small { color: inherit; }
+.blue-card dl { margin-top: 18px; }
+.blue-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / 0.25); }
+
+/* The two sliders under a plan. */
+.quote-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: auto; }
+
 /* One line of a list: a name with a gray line under it, and a figure on the right. */
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px; background: none; text-align: left; }
 .row:hover { background: var(--soft); }
@@ -24,12 +56,12 @@
 .panel h2 { margin-bottom: 4px; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .panel p { overflow-wrap: anywhere; }
 .panel summary { padding: 4px 0; cursor: pointer; color: var(--ink-2); }
-.panel .btn { height: 44px; border-radius: 12px; }
+.panel .btn { height: 44px; border-radius: 22px; }
 .panel-actions { display: grid; gap: 8px; }
 .panel-form { padding-top: 18px; border-top: 1px solid var(--line-strong); }
 .facts { color: var(--ink-3); }
 /* The drawer already has the name in its head. */
-.drawer .panel header h2, .drawer .lead-head h2 { display: none; }
+.drawer .panel header h2 { display: none; }
 
 .income > p { color: var(--ink-2); }
 .income > strong { display: block; font-size: 34px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
@@ -49,23 +81,13 @@
 .shift { display: grid; grid-template-columns: minmax(0, 1fr) 62px 112px 112px; gap: 6px; align-items: center; }
 .shift .input { padding: 0 8px; }
 
-/* ---------- A quote: its price, the sliders and what the venue keeps ---------- */
-
-.quote-price span, .quote-price small { display: block; }
-.quote-price span { color: var(--ink-2); }
-.quote-price strong { display: block; font-size: 34px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
-
-.outcome { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 16px; border-radius: 12px; background: var(--accent-soft); transition: background-color 0.2s; }
-.outcome span { display: block; color: var(--ink-2); }
-.outcome strong { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
-.outcome p { grid-column: 1 / -1; margin-top: 12px; }
-.outcome[data-low] { background: var(--loss-soft); }
-.outcome[data-low] strong { color: var(--loss); }
-
-
-
 @media (max-width: 860px) {
   .office-head h1 { font-size: 25px; }
   .card { padding: 16px; }
+  .blue-card h2 { margin-top: 0; }
   .card-head { flex-wrap: wrap; }
+  .quote-sliders { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
+
+/* In the drawer the card fills the sheet it lies on, and in a narrow column its figure is smaller. */
+.calendar .blue-card > strong, .drawer .blue-card > strong { font-size: 40px; }

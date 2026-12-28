@@ -1,7 +1,5 @@
 /* Profit week by week, then what earns it and the picked event. */
 
-.profit-figure span { margin-left: 6px; color: var(--ink-3); font-size: 16px; font-weight: 400; letter-spacing: 0; }
-.card .profit-figure { font-size: 34px; line-height: 1.2; letter-spacing: -0.03em; }
 .week-chart { position: relative; margin-top: 18px; }
 .week-chart svg { display: block; }
 .week-chart text { fill: var(--ink-3); font-size: 14px; }
@@ -19,23 +17,25 @@
 .event-tip span { font-size: 14px; color: #c8ccd6; }
 .event-tip strong { margin-top: 4px; font-size: 18px; font-weight: 600; }
 
-.profit-top { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; }
-.earners { margin-top: 24px; }
+.profit-top { display: grid; grid-template-columns: 290px minmax(0, 1fr) 310px; gap: 14px; }
+.profit-top .blue-card > strong { font-size: 44px; }
+.earners { margin-top: 18px; }
 .earners h2 { font-size: 18px; font-weight: 600; }
 .earners ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 14px; margin-top: 12px; }
-.earner { display: block; width: 100%; padding: 8px 8px 16px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
+.earner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 13px; width: 100%; height: 100%; padding: 16px 18px; line-height: 1.35; text-align: left; transition: border-color 0.18s; }
+.earner > i { grid-row: span 3; }
 .earner:hover { border-color: var(--line-strong); }
 .earner[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.earner > :not(img) { display: block; margin-inline: 8px; }
-.earner b { margin-top: 12px; font-weight: 550; }
+.earner b { font-weight: 550; }
 .earner strong { font-size: 28px; font-weight: 600; letter-spacing: -0.035em; }
 
 @media (max-width: 1160px) {
-  .profit-top { grid-template-columns: minmax(0, 1fr); }
-  .earners ul { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .profit-top { grid-template-columns: 290px minmax(0, 1fr); }
+  .profit-top > aside { grid-column: 1 / -1; }
+  .earners ul { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 }
 @media (max-width: 860px) {
-  .profit-figure span { display: block; margin: 2px 0 0; }
-  .earners ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profit-top { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .earners ul { grid-template-columns: minmax(0, 1fr); }
   .earner strong { font-size: 24px; }
 }

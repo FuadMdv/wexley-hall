@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Clock, FileText, Send, X } from "lucide-react";
+import { Check, Clock, FileText, Mail, Send, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { longDay, moment, shortDay } from "@/lib/dates";
@@ -12,6 +12,7 @@ import { Slider } from "../Slider";
 import { SpacePlan } from "../SpacePlan";
 import { ContractDrawer } from "./ContractDrawer";
 import { answerQuote, askOwner, changeQuote, holdForLead, setLeadStatus } from "./leadRequests";
+import { BlueCard } from "./BlueCard";
 import { QuoteOutcome } from "./QuoteOutcome";
 import { DiscountSlider } from "./DiscountSlider";
 import { useAction } from "./useAction";
@@ -39,43 +40,39 @@ export function LeadRoom({ detail, sender, isOwner }: { detail: LeadDetail; send
   });
 
   return (
-    <article>
-      <header className="lead-head">
-        <div>
-          <h2>{lead.name}</h2>
-          <p>{spaceNames[chosen.space]}, {longDay(chosen.date)}. {dateWords(detail)}</p>
-        </div>
-        <div className="actions">
-          {isOpen && <button className="btn" disabled={isBusy} onClick={() => act(() => setLeadStatus(lead.id, "Lost"))}><X /> Lost</button>}
-          {isChanged
-            ? <button className="btn btn-primary" disabled={isBusy || !isSettled} onClick={() => act(() => changeQuote(lead.id, change))}><Check /> Save the quote</button>
-            : <NextStep detail={detail} isOwner={isOwner} isBusy={isBusy} act={act} onDraft={() => setDrafting(true)} />}
-        </div>
-      </header>
-      {(error || problem) && <p className="form-error" role="alert">{error || problem}</p>}
-
-      <div className="lead-scene">
-        <div className="lead-quote">
-          <div className="quote-price">
-            <span>Quote{quote.discountPercent > 0 && `, ${quote.discountPercent}% off the price list`}</span>
-            <strong>{usd(quote.total)}</strong>
+    <article className="lead-scene">
+      <section className="card lead-room">
+        <header className="card-head">
+          <h2>{spaceNames[chosen.space]}</h2>
+          <span className="quiet">{longDay(chosen.date)}. {dateWords(detail)}</span>
+        </header>
+        <SpacePlan package={chosen} height={340} />
+        {!isSettledPrice && (
+          <div className="quote-sliders">
+            <Slider label="Guests" shown={String(change.guests)} value={change.guests} min={MIN_GUESTS} max={capacity[chosen.space][chosen.layout]} isDisabled={isBusy} onChange={(guests) => tryChange({ guests })} />
+            <DiscountSlider value={change.discountPercent} isDisabled={isBusy} onChange={(discountPercent) => tryChange({ discountPercent })} />
           </div>
-          {!isSettledPrice && (
-            <>
-              <Slider label="Guests" shown={String(change.guests)} value={change.guests} min={MIN_GUESTS} max={capacity[chosen.space][chosen.layout]} isDisabled={isBusy} onChange={(guests) => tryChange({ guests })} />
-              <DiscountSlider value={change.discountPercent} isDisabled={isBusy} onChange={(discountPercent) => tryChange({ discountPercent })} />
-            </>
-          )}
-          {/* Without the figures there is room for the contact here. */}
-          {tried.money ? <QuoteOutcome money={tried.money} approval={tried.approval} /> : <LeadContact lead={lead} />}
-        </div>
-        <div className="lead-room">
-          <SpacePlan package={chosen} />
-          {tried.money && <LeadContact lead={lead} />}
-        </div>
-      </div>
-
-      <details className="lead-lines">
+        )}
+      </section>
+      <BlueCard
+        icon={<FileText />}
+        side={quote.discountPercent > 0 && <span>{quote.discountPercent}% off</span>}
+        title={`Quote for ${lead.name}`}
+        value={usd(quote.total)}
+        actions={
+          <>
+            {isChanged
+              ? <button className="btn" disabled={isBusy || !isSettled} onClick={() => act(() => changeQuote(lead.id, change))}><Check /> Save the quote</button>
+              : <NextStep detail={detail} isOwner={isOwner} isBusy={isBusy} act={act} onDraft={() => setDrafting(true)} />}
+            {isOpen && <button className="btn btn-quiet" disabled={isBusy} onClick={() => act(() => setLeadStatus(lead.id, "Lost"))}><X /> Lost</button>}
+          </>
+        }
+      >
+        {tried.money && <QuoteOutcome money={tried.money} />}
+        {(error || problem) && <p role="alert">{error || problem}</p>}
+      </BlueCard>
+      <LeadContact lead={lead} />
+      <details className="card lead-lines">
         <summary>The quote line by line</summary>
         <QuoteLedger quote={quote} />
       </details>
@@ -89,12 +86,14 @@ export function LeadRoom({ detail, sender, isOwner }: { detail: LeadDetail; send
 
 function LeadContact({ lead }: Pick<LeadDetail, "lead">) {
   return (
-    <section>
-      <h3>{lead.contact.name}</h3>
-      {lead.note && <blockquote>{lead.note}</blockquote>}
-      {lead.tour && <p>Tour on {shortDay(lead.tour.date)} at {lead.tour.time}</p>}
-      <p className="quiet"><a href={`mailto:${lead.contact.email}`}>{lead.contact.email}</a></p>
-      <p className="quiet">{lead.source}, {moment(lead.receivedAt)}</p>
+    <section className="card lead-contact">
+      <i className="round"><Mail /></i>
+      <div>
+        <h3>{lead.contact.name}</h3>
+        <p className="quiet"><a href={`mailto:${lead.contact.email}`}>{lead.contact.email}</a>, {lead.source.toLowerCase()}, {moment(lead.receivedAt)}</p>
+        {lead.note && <blockquote>{lead.note}</blockquote>}
+        {lead.tour && <p>Tour on {shortDay(lead.tour.date)} at {lead.tour.time}</p>}
+      </div>
     </section>
   );
 }
@@ -112,19 +111,19 @@ function NextStep({ detail: { lead, hold, dateIsFree, drafted: { approval, quote
   if (lead.status === "Booked" || lead.status === "Lost") return null;
   if (approval === "refused") return <button className="btn" disabled>The owner said no</button>;
   if (approval !== "not-needed" && approval !== "approved") {
-    if (!isOwner) return <button className="btn btn-primary" disabled={isBusy || approval === "asked"} onClick={() => act(() => askOwner(lead.id))}><Send /> {approval === "asked" ? "The owner has not answered yet" : "Ask the owner to approve"}</button>;
+    if (!isOwner) return <button className="btn" disabled={isBusy || approval === "asked"} onClick={() => act(() => askOwner(lead.id))}><Send /> {approval === "asked" ? "The owner has not answered yet" : "Ask the owner to approve"}</button>;
     return (
       <>
-        <button className="btn" disabled={isBusy} onClick={() => act(() => answerQuote(lead.id, "refuse", quote.total))}>Say no</button>
-        <button className="btn btn-primary" disabled={isBusy} onClick={() => act(() => answerQuote(lead.id, "approve", quote.total))}><Check /> Approve</button>
+        <button className="btn" disabled={isBusy} onClick={() => act(() => answerQuote(lead.id, "approve", quote.total))}><Check /> Approve</button>
+        <button className="btn btn-quiet" disabled={isBusy} onClick={() => act(() => answerQuote(lead.id, "refuse", quote.total))}><X /> Say no</button>
       </>
     );
   }
   return (
     <>
-      {lead.status === "New" && <button className="btn" disabled={isBusy} onClick={() => act(() => setLeadStatus(lead.id, "Quoted"))}><Check /> Quoted</button>}
-      {!hold && dateIsFree && <button className="btn btn-primary" disabled={isBusy} onClick={() => act(() => holdForLead(lead.id))}><Clock /> Hold for 72 hours</button>}
-      {hold && <button className="btn btn-primary" onClick={onDraft}><FileText /> Draft contract email</button>}
+      {!hold && dateIsFree && <button className="btn" disabled={isBusy} onClick={() => act(() => holdForLead(lead.id))}><Clock /> Hold for 72 hours</button>}
+      {hold && <button className="btn" onClick={onDraft}><FileText /> Draft contract email</button>}
+      {lead.status === "New" && <button className="btn btn-quiet" disabled={isBusy} onClick={() => act(() => setLeadStatus(lead.id, "Quoted"))}><Check /> Quoted</button>}
     </>
   );
 }
