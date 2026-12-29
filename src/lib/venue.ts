@@ -15,10 +15,6 @@ export type EventType = (typeof EVENT_TYPES)[number];
 export const eventTypeNames: Record<EventType, string> = {
   wedding: "Wedding", "company-dinner": "Company dinner", launch: "Product launch", conference: "Conference", party: "Private party",
 };
-/** Short names for a chart or a sentence about many events. */
-export const eventTypePlurals: Record<EventType, string> = {
-  wedding: "Weddings", "company-dinner": "Dinners", launch: "Launches", conference: "Conferences", party: "Parties",
-};
 
 export const spaceNames: Record<SpaceId, string> = {
   "main-hall": "Main Hall", loft: "Loft", courtyard: "Courtyard", whole: "Whole venue",
@@ -108,6 +104,3 @@ export const startingPackage: Record<EventType, Extras> = {
   conference: { layout: "theater", hours: 8, menu: "buffet", bar: "soft", barHours: 6, chairs: "standard", linens: false, danceFloor: false, stage: true, sound: "projector" },
   party: { layout: "seated", hours: 5, menu: "buffet", bar: "beer-wine", barHours: 4, chairs: "standard", linens: true, danceFloor: true, stage: false, sound: "speakers" },
 };
-
-/** The package travels between the public pages in the address, so a link can be shared or reopened. */
-export const packageQuery = (p: Package) => new URLSearchParams(Object.entries(p).map(([key, value]) => [key, String(value)])).toString();

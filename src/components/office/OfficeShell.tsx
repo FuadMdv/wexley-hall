@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe, Landmark } from "lucide-react";
+import { Landmark } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -29,7 +29,6 @@ export function OfficeShell({ menu, person, children }: { menu: MenuItem[]; pers
           ))}
         </nav>
         <div className="office-bar-end">
-          <Link className="public-link" href="/site" aria-label="Public site" title="Public site"><Globe /></Link>
           {person}
         </div>
       </header>

@@ -13,8 +13,8 @@ it("sends the public only the state and the price of a room", async () => {
   expect(Object.keys((await tourDays())[0]).sort()).toEqual(["date", "times"]);
 });
 
-it("keeps costs and profit out of the public pages and out of browser code", () => {
-  const publicFiles = [...files("src/app/(site)"), ...files("src/components/site"), ...files("src/app/api").filter((name) => !name.includes("/office/")), "src/lib/server/public.ts", "src/lib/server/customers.ts"];
+it("keeps costs and profit out of the public answers and out of browser code", () => {
+  const publicFiles = [...files("src/app/api").filter((name) => !name.includes("/office/")), "src/lib/server/public.ts", "src/lib/server/customers.ts"];
   for (const name of publicFiles) expect(readFileSync(name, "utf8"), name).not.toMatch(/server\/(costs|profit|office|ledger|staffing|whatIf|approvals)|\.\/(costs|profit|office|ledger|staffing|whatIf|approvals)"/);
   // Office screens run in the browser too: they may use the types, never the code.
   for (const name of files("src/components")) {

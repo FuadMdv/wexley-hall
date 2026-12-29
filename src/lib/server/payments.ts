@@ -4,7 +4,7 @@ import { longDay } from "../dates";
 import { DEPOSIT } from "../pricing";
 import { spaceNames } from "../venue";
 
-/** Without a key the site shows its own test checkout page instead of Stripe's. */
+/** Without a key the website shows its own test checkout page instead of Stripe's. */
 export const stripeIsOn = () => Boolean(process.env.STRIPE_SECRET_KEY);
 
 export function stripeClient() {

@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { quote } from "@/lib/pricing";
-import { packageQuery, type Package } from "@/lib/venue";
+import type { Package } from "@/lib/venue";
 import { pack } from "./helpers";
 
 const cookie = { person: "" };
@@ -237,11 +237,4 @@ describe("the office", () => {
     expect((await POST(post(tour))).status).toBe(201);
     expect((await POST(post(tour))).status).toBe(409);
   });
-});
-
-it("opens a mistyped address on a possible package", async () => {
-  const { packageFrom } = await import("@/lib/address");
-  expect(packageFrom({ guests: "9999", date: "soon", space: "attic" })).toMatchObject({ guests: 120, date: "2026-06-13" });
-  expect(packageFrom({ guests: "300", space: "loft" }).space).toBe("whole");
-  expect(packageFrom(Object.fromEntries(new URLSearchParams(packageQuery(pack()))))).toEqual(pack());
 });

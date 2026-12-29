@@ -63,7 +63,7 @@ export type QuoteLine = { group: IncomeGroup; label: string; detail: string; cen
 export type Quote = {
   priceVersion: string;
   lines: QuoteLine[];
-  /** Given by the office. The public site always quotes the full price. */
+  /** Given by the office. The website always quotes the full price. */
   discountPercent: number;
   subtotal: number;
   service: number;

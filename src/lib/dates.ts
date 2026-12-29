@@ -40,11 +40,8 @@ const dayFormat = (options: Intl.DateTimeFormatOptions) => {
   return (day: string) => format.format(asDate(day));
 };
 export const longDay = dayFormat({ weekday: "long", month: "long", day: "numeric" });
-/** For a large title: the month and its day stay on one line. */
-export const titleDay = (day: string) => longDay(day).replace(/ (?=\d)/, "\u00a0");
 export const fullDay = dayFormat({ weekday: "long", month: "long", day: "numeric", year: "numeric" });
 export const shortDay = dayFormat({ weekday: "short", month: "short", day: "numeric" });
-export const dayAndMonth = dayFormat({ month: "long", day: "numeric" });
 export const monthDay = dayFormat({ month: "short", day: "numeric" });
 const monthFormat = dayFormat({ month: "long", year: "numeric" });
 export const monthName = (month: string) => monthFormat(`${month}-01`);

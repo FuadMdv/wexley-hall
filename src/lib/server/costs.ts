@@ -3,7 +3,7 @@ import { tablesFor } from "../pricing";
 import { addMinutes, minutesBetween, planShifts, staffCost, type Shift } from "./staffing";
 
 /**
- * What an event costs the venue. This file is internal: nothing on the public site may import it
+ * What an event costs the venue. This file is internal: nothing the public can reach may import it
  * (tests/privacy.test.ts checks that), and only people who see profit get its numbers.
  */
 
