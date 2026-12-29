@@ -1,5 +1,7 @@
 # Wexley Hall
 
+[![Checks](https://github.com/FuadMdv/wexley-hall/actions/workflows/checks.yml/badge.svg)](https://github.com/FuadMdv/wexley-hall/actions/workflows/checks.yml)
+
 The events office of a made-up event venue in Germantown, Nashville: a Main Hall, a Loft and a Courtyard.
 
 A couple used to write "Are you free on June 13 for 120 people, and how much?" and wait two days. Here the
