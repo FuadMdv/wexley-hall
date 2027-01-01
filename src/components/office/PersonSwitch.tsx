@@ -10,7 +10,7 @@ type Person = { id: string; name: string; role: string };
 
 const initials = (name: string) => name.split(" ").map((word) => word[0]).join("");
 
-/** Changes who is using the office, to see what each role may see. A sign-in would take its place. */
+/** Only in the demo: changes who is using the office, to see what each role may see. */
 export function PersonSwitch({ people, current }: { people: Person[]; current: string }) {
   const router = useRouter();
   const list = useRef<HTMLDivElement>(null);

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { quoteChange } from "@/lib/forms";
 import { quote } from "@/lib/pricing";
 import { mayGoOut } from "@/lib/server/approvals";
-import { problem, readBody } from "@/lib/server/requests";
+import { problem, readBody, requirePerson } from "@/lib/server/requests";
 import { store } from "@/lib/server/store";
 import { packageSchema } from "@/lib/venue";
 
@@ -10,6 +10,8 @@ import { packageSchema } from "@/lib/venue";
 const change = z.union([z.object({ status: z.enum(["Quoted", "Contract sent", "Lost"]) }), quoteChange]);
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const access = await requirePerson();
+  if ("error" in access) return access.error;
   const body = await readBody(request, change);
   if ("error" in body) return body.error;
   const { id } = await params;

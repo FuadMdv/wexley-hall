@@ -1,14 +1,15 @@
 import { quoteChange } from "@/lib/forms";
 import { quote } from "@/lib/pricing";
 import { approvalState } from "@/lib/server/approvals";
-import { currentPerson } from "@/lib/server/people";
-import { problem, readBody } from "@/lib/server/requests";
+import { problem, readBody, requirePerson } from "@/lib/server/requests";
 import { store } from "@/lib/server/store";
 import { whatIf } from "@/lib/server/whatIf";
 import { packageSchema } from "@/lib/venue";
 
 /** Tries a guest count or a discount without saving it. People who do not see profit get the price and the approval word. */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const access = await requirePerson();
+  if ("error" in access) return access.error;
   const body = await readBody(request, quoteChange);
   if ("error" in body) return body.error;
   const { id } = await params;
@@ -22,6 +23,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const isSameQuote = next.quote.total === lead.quote.total && next.package.guests === lead.package.guests;
   const answer = { quote: next.quote, approval: approvalState({ ...next, approval: isSameQuote ? lead.approval : undefined }, settings) };
 
-  const person = await currentPerson();
-  return Response.json(person.seesProfit ? { ...answer, money: whatIf(lead, next, settings.marginFloorPercent) } : answer);
+  return Response.json(access.person.seesProfit ? { ...answer, money: whatIf(lead, next, settings.marginFloorPercent) } : answer);
 }

@@ -1,4 +1,4 @@
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { dayKind, monthDay, monthOf, shortDay, weeksOf } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import type { CalendarEntry } from "@/lib/server/office";
@@ -40,12 +40,12 @@ export function MonthGrid({ month, entries, ...rest }: GridProps) {
 type DayProps = Omit<GridProps, "month"> & { day: string; isOutside: boolean; /** Nothing in the whole week, so its row is low. */ isQuiet: boolean };
 
 function Day({ day, isOutside, isQuiet, entries, selected, onEntry, onFree }: DayProps) {
-  const rooms = day > TODAY ? freeRooms(day, entries) : [];
+  const rooms = day > today() ? freeRooms(day, entries) : [];
   // A free Saturday in the Main Hall is the most expensive empty day there is, so it is always named.
   const isWanted = rooms.includes("main-hall") && dayKind(day) === "saturday";
   return (
-    <div className="day" data-past={day < TODAY || undefined} data-outside={isOutside || undefined} data-quiet={isQuiet || undefined}>
-      <span className="day-number" data-today={day === TODAY || undefined}>{day === TODAY ? "Today" : day.endsWith("-01") ? monthDay(day) : Number(day.slice(8))}</span>
+    <div className="day" data-past={day < today() || undefined} data-outside={isOutside || undefined} data-quiet={isQuiet || undefined}>
+      <span className="day-number" data-today={day === today() || undefined}>{day === today() ? "Today" : day.endsWith("-01") ? monthDay(day) : Number(day.slice(8))}</span>
       {rooms.length > 0 && (
         <button className="free" data-wanted={isWanted || undefined} aria-pressed={day === selected} aria-label={`${roomList(rooms)} free on ${shortDay(day)}. Hold a room.`} onClick={() => onFree({ date: day, rooms })}>
           {isWanted ? "Hall free" : "Hold"}

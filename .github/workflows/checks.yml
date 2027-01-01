@@ -22,3 +22,26 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # The same tests on a Postgres server, with an ordinary user, as on a real host.
+  company-tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: psql postgres://postgres:local@localhost/postgres -c "create role app login createrole password 'local'" -c "create database company owner app"
+      - run: npx vitest run tests/company.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://app:local@localhost/company

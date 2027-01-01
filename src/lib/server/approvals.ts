@@ -1,4 +1,4 @@
-import { NOW } from "../clock";
+import { now } from "../clock";
 import type { Quote } from "../pricing";
 import type { Package } from "../venue";
 import { plannedLedger } from "./ledger";
@@ -24,11 +24,11 @@ export function approvalState(lead: Pick<Lead, "package" | "quote" | "approval">
 export const mayGoOut = (lead: Lead, settings: Settings) => ["not-needed", "approved"].includes(approvalState(lead, settings));
 
 export function askOwner(lead: Lead, person: Person) {
-  return store.saveApproval(lead.id, lead.quote.total, { state: "asked", askedBy: person.name, askedAt: NOW.toISOString() });
+  return store.saveApproval(lead.id, lead.quote.total, { state: "asked", askedBy: person.name, askedAt: now().toISOString() });
 }
 
 /** `total` is the price the owner looked at. False when the quote has another price by now. */
 export function decide(lead: Lead, total: number, person: Person, state: "approved" | "refused") {
-  const asked = lead.approval ?? { askedBy: person.name, askedAt: NOW.toISOString() };
-  return store.saveApproval(lead.id, total, { ...asked, state, decidedBy: person.name, decidedAt: NOW.toISOString() });
+  const asked = lead.approval ?? { askedBy: person.name, askedAt: now().toISOString() };
+  return store.saveApproval(lead.id, total, { ...asked, state, decidedBy: person.name, decidedAt: now().toISOString() });
 }

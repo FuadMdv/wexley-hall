@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { addMonths, monthName, monthOf, shortDay } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import { send } from "@/lib/request";
@@ -22,7 +22,7 @@ type Selection = { entry: CalendarEntry } | { spot: FreeSpot };
 /** The month opens on what cannot wait: the hold that ends first, or else the next event. */
 function mostUrgent({ entries }: CalendarMonth): Selection | null {
   const holds = entries.filter((entry) => entry.kind === "hold").sort((a, b) => a.hoursLeft! - b.hoursLeft!);
-  const next = entries.filter((entry) => entry.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date));
+  const next = entries.filter((entry) => entry.date >= today()).sort((a, b) => a.date.localeCompare(b.date));
   const entry = holds[0] ?? next[0] ?? entries[0];
   return entry ? { entry } : null;
 }
@@ -64,7 +64,7 @@ export function RoomCalendar({ first }: { first: CalendarMonth }) {
           <div className="card-head">
             <div className="actions">
               <button className="btn btn-icon" aria-label="Month before" onClick={() => openMonth(addMonths(data.month, -1))}><ChevronLeft /></button>
-              <button className="btn" disabled={data.month === monthOf(TODAY)} onClick={() => openMonth(monthOf(TODAY))}>This month</button>
+              <button className="btn" disabled={data.month === monthOf(today())} onClick={() => openMonth(monthOf(today()))}>This month</button>
               <button className="btn btn-icon" aria-label="Next month" onClick={() => openMonth(addMonths(data.month, 1))}><ChevronRight /></button>
             </div>
           </div>

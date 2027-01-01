@@ -19,13 +19,13 @@ type Earner = ProfitReport["types"][number] | ProfitReport["days"][number];
 const belongsTo = (key: string) => (event: EventProfit) => event.type === key || dayKind(event.date) === key;
 
 /** The event that kept the smallest part of its income: the first one to ask about. */
-const weakest = (events: EventProfit[]) => events.reduce((worst, event) => (marginOf(event) < marginOf(worst) ? event : worst));
+const weakest = (events: EventProfit[]) => events.toSorted((a, b) => marginOf(a) - marginOf(b)).at(0);
 
 const eventCount = (count: number) => (count === 1 ? "1 event" : `${count} events`);
 
 export function ProfitBoard({ first }: { first: ProfitReport }) {
   const [report, setReport] = useState(first);
-  const [eventId, setEventId] = useState(() => weakest(first.events).id);
+  const [eventId, setEventId] = useState(() => weakest(first.events)?.id);
   const [lit, setLit] = useState<string | null>(null);
   const { error, run } = useAction();
 
@@ -33,19 +33,19 @@ export function ProfitBoard({ first }: { first: ProfitReport }) {
   const openPeriod = (period: Period) => run(async () => {
     const next = await read(period);
     setReport(next);
-    setEventId(weakest(next.events).id);
+    setEventId(weakest(next.events)?.id);
     setLit(null);
   });
   const { total, weekends, events, period } = report;
-  const best = weekends.reduce((top, weekend) => (weekend.profit > top.profit ? weekend : top));
+  const best = weekends.toSorted((a, b) => b.profit - a.profit).at(0);
   const empty = weekends.filter((weekend) => weekend.events === 0).length;
   const isFinished = period === "finished";
 
   return (
     <>
       <OfficeHead
-        title={`The best weekend ${isFinished ? "earned" : "will earn"} ${usd(best.profit)}`}
-        note={`${monthDay(best.friday)} to ${monthDay(addDays(best.friday, 2))}, ${eventCount(best.events)}. ${empty} weekends ${isFinished ? "stood" : "are still"} empty.`}
+        title={best ? `The best weekend ${isFinished ? "earned" : "will earn"} ${usd(best.profit)}` : isFinished ? "No weekend has earned yet" : "No weekend is booked yet"}
+        note={best && `${monthDay(best.friday)} to ${monthDay(addDays(best.friday, 2))}, ${eventCount(best.events)}. ${empty} weekends ${isFinished ? "stood" : "are still"} empty.`}
       />
       {error && <p className="form-error" role="alert">{error}</p>}
 
@@ -61,12 +61,12 @@ export function ProfitBoard({ first }: { first: ProfitReport }) {
             <h2>Profit by weekend</h2>
             <Segmented label="Period" value={period} onChange={openPeriod} options={[{ value: "finished", label: "Finished" }, { value: "ahead", label: "Booked ahead" }]} />
           </header>
-          <WeekChart events={events} isLit={lit ? belongsTo(lit) : () => true} selected={eventId} onSelect={setEventId} />
+          {eventId ? <WeekChart events={events} isLit={lit ? belongsTo(lit) : () => true} selected={eventId} onSelect={setEventId} /> : <p className="quiet">Every event shows here with what it kept.</p>}
         </section>
 
-        <aside className="card"><EventCard id={eventId} onChanged={() => run(async () => setReport(await read(period)))} /></aside>
+        {eventId && <aside className="card"><EventCard id={eventId} onChanged={() => run(async () => setReport(await read(period)))} /></aside>}
       </div>
-      <Earners report={report} lit={lit} onLight={setLit} />
+      {eventId && <Earners report={report} lit={lit} onLight={setLit} />}
     </>
   );
 }

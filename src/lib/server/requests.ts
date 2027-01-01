@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { currentPerson, type Person } from "./people";
+import { signedInPerson, type Person } from "./people";
 
 export const problem = (message: string, status: number) => Response.json({ error: message }, { status });
 
@@ -11,15 +11,23 @@ export async function readBody<T extends z.ZodType>(request: Request, schema: T)
   return { error: problem(result.error.issues[0]?.message ?? "Please check the form.", 400) };
 }
 
-/** For routes with costs or profit. Everyone else gets a refusal before any data is read. */
-export async function requireProfitAccess(): Promise<{ person: Person } | { error: Response }> {
-  const person = await currentPerson();
-  return person.seesProfit ? { person } : { error: problem("Only the owner and the events director see costs and profit.", 403) };
+type Access = Promise<{ person: Person } | { error: Response }>;
+
+/** For every route of the office. */
+export async function requirePerson(): Access {
+  const person = await signedInPerson();
+  return person ? { person } : { error: problem("Please sign in.", 401) };
 }
 
-export async function requireOwner(): Promise<{ person: Person } | { error: Response }> {
-  const person = await currentPerson();
-  return person.isOwner ? { person } : { error: problem("Only the owner can do this.", 403) };
+/** For routes with costs or profit. Everyone else gets a refusal before any data is read. */
+export async function requireProfitAccess(): Access {
+  const access = await requirePerson();
+  return "error" in access || access.person.seesProfit ? access : { error: problem("Only the owner and the events director see costs and profit.", 403) };
+}
+
+export async function requireOwner(): Access {
+  const access = await requirePerson();
+  return "error" in access || access.person.isOwner ? access : { error: problem("Only the owner can do this.", 403) };
 }
 
 export const siteAddress = (request: Request) => process.env.SITE_URL ?? new URL(request.url).origin;

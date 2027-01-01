@@ -48,11 +48,11 @@ npm install
 npm run dev
 ```
 
-No keys are needed. Data is sample data in memory and starts fresh with the server. "Today" is always Tuesday, June 2,
-2026 (`src/lib/clock.ts`).
+No keys are needed. Data is sample data in memory and starts fresh with the server. In the demo "today" is always Tuesday,
+June 2, 2026 (`src/lib/clock.ts`).
 
 For real Stripe test payments, copy `.env.example` to `.env.local` and add test keys, then forward the webhook with
-`stripe listen --forward-to localhost:3000/api/stripe/webhook`. Live keys are refused.
+`stripe listen --forward-to localhost:3000/api/stripe/webhook`. The demo refuses live keys.
 
 ```
 npm run typecheck
@@ -76,6 +76,7 @@ npm run build
 | `src/lib/server/profit.ts` | Sums by event type, weekday and weekend |
 | `src/lib/server/store.ts` | The only way to the data |
 | `supabase/migrations/` | The same rules as constraints and row level security |
+| `src/company/` | How a venue's own tables and accounts work |
 
 ## Who sees what
 
@@ -85,11 +86,37 @@ npm run build
 - The events director sees costs and profit, and enters the real numbers after an event.
 - The owner also sets the margin floor and approves quotes below it. The server refuses to send or book them otherwise.
 
-The home is about profit, so the coordinator starts with the calendar. The person in the top right corner can be changed.
+The home is about profit, so the coordinator starts with the calendar. In the demo the person in the top right corner can be changed.
 
 ## No AI here
 
 Prices, dates and seating are exact rules, so there is nothing for a model to guess. The contract email is a template.
+
+## For a venue: its own tables and accounts
+
+The demo needs no sign-in, and a visitor can look at it as any of the example people. With `COMPANY_DATABASE_URL` set, the
+switch between people is gone: everybody signs in with an email and a password, "today" is the real day, and everything is
+kept in the tables of `supabase/migrations`. Any Postgres works; on a plain one the setup adds the few parts of Supabase the
+tables expect.
+
+```
+export COMPANY_DATABASE_URL=postgres://...
+npm run db:setup -- --example     # tables, example people and their records, moved to this week
+npm run account -- ruth@wexley.example "Ruth Wexley"
+npm run build && npm start
+```
+
+Leave out `-- --example` for an empty venue, and add a role after the name to create the first person.
+
+- Passwords are saved as scrypt hashes, session tokens as SHA-256 hashes. A session lasts 12 hours, and a new password ends all of them.
+- After five wrong passwords the account waits 15 minutes. Whoever knows an email can cause that wait on purpose.
+- There is no screen for accounts and no "forgot password": both go through `npm run account`.
+- One change is saved at a time, and a page reads all the tables. That fits one office, not a chain of them.
+- `tests/company.test.ts` runs in memory with PGlite, and in GitHub Actions on a Postgres 17 server with an ordinary user.
+- No real company has worked on it yet.
+- The roles are `owner`, `director` and `coordinator`. Every route of the office asks who is there.
+- Holds from a website need Stripe: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `SITE_URL`. Live keys are accepted only here, never in the demo, and have not been tried. Holds by phone work without it.
+- Prices, costs and the hours for tours are constants in `src/lib`. A venue changes them there.
 
 ## The public demo
 
@@ -99,16 +126,13 @@ On a host with several servers the demo needs one Postgres database, or each ser
 2. Set `DATABASE_URL` on the host. Stripe test keys are optional.
 
 The whole state is one row (`src/lib/shared-state.ts`), and it starts over every day at 8:00 UTC and with every release. One change is
-saved at a time. That is enough for a demo. A real customer gets the tables from the other migration files.
+saved at a time. That is enough for a demo. A real customer gets the tables described above.
 
 ## Limits
 
 - Leads and new bookings use the usual start time for their kind of event. Customers cannot pick one yet.
 - An event can be cancelled in the data and the database, but there is no button or route for it yet.
 - Payroll taxes on the gratuity are not counted.
-- There is no sign-in. The office opens for whoever visits, and the role is a cookie. Add a sign-in in
-  `src/lib/server/people.ts` before real use.
-- The venue's own tables in `supabase/migrations` are written and tested, but the app does not use them yet.
 - The Stripe code follows its documentation, and the webhook signature is tested. A payment through Stripe itself has not
   been run, because the project has no keys.
 - The program sends no email. The office opens the contract draft in its own mail and attaches the contract there.

@@ -17,6 +17,8 @@ export function addDays(day: string, count: number) {
   return asDay(date);
 }
 
+export const daysBetween = (from: string, to: string) => Math.round((asDate(to).getTime() - asDate(from).getTime()) / 86_400_000);
+
 export const monthOf = (day: string) => day.slice(0, 7);
 
 export function addMonths(month: string, count: number) {

@@ -3,14 +3,15 @@ import type { Hold } from "../holds";
 import { longDay } from "../dates";
 import { DEPOSIT } from "../pricing";
 import { spaceNames } from "../venue";
+import { isDemo } from "./people";
 
 /** Without a key the website shows its own test checkout page instead of Stripe's. */
 export const stripeIsOn = () => Boolean(process.env.STRIPE_SECRET_KEY);
 
 export function stripeClient() {
   const key = process.env.STRIPE_SECRET_KEY ?? "";
-  // This project is a portfolio piece. A live key would take real money, so it is refused.
-  if (!/^(sk|rk)_test_/.test(key)) throw new Error("STRIPE_SECRET_KEY must be a test mode key.");
+  // Everybody can open the demo, so a live key, which takes real money, works only for a venue with its own tables.
+  if (!(isDemo() ? /^(sk|rk)_test_/ : /^(sk|rk)_(test|live)_/).test(key)) throw new Error("STRIPE_SECRET_KEY must be a test mode key here.");
   return new Stripe(key);
 }
 

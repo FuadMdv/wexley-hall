@@ -1,4 +1,4 @@
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { dayKind, monthOf, shortDay, weeksOf } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import type { CalendarEntry } from "@/lib/server/office";
@@ -9,7 +9,7 @@ import { freeRooms, type CalendarProps } from "./MonthGrid";
 export function DayList({ month, entries, onEntry, onFree }: CalendarProps) {
   const days = weeksOf(month).flat().filter((day) => monthOf(day) === month);
   const rows = days
-    .map((day) => ({ day, own: entries.filter((entry) => entry.date === day), rooms: day <= TODAY || dayKind(day) === "weekday" ? [] : freeRooms(day, entries) }))
+    .map((day) => ({ day, own: entries.filter((entry) => entry.date === day), rooms: day <= today() || dayKind(day) === "weekday" ? [] : freeRooms(day, entries) }))
     .filter(({ own, rooms }) => own.length > 0 || rooms.length > 0);
 
   if (rows.length === 0) return <p className="day-list quiet">No events in this month.</p>;

@@ -22,13 +22,14 @@ async function as<T>(user: string, sql: string) {
 }
 
 beforeAll(async () => {
+  await db.exec("create role anon; create role authenticated");
   for (const file of readdirSync("supabase/migrations").sort()) await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
   await db.exec(`
     create role visitor;
     grant usage on schema public to visitor;
     grant select, insert, update, delete on all tables in schema public to visitor;
     insert into staff values ('${DIRECTOR}', 'Nora', 'director'), ('${COORDINATOR}', 'Eli', 'coordinator'), ('${OWNER}', 'Ruth', 'owner');
-    insert into price_rules values ('2026-1', '{}');`);
+`);
   const added = await db.query<{ id: string }>(`insert into leads (name, contact_name, contact_email, type, event_date, guests, package, quote, price_version, source)
     values ('Test', 'Test', 'test@mail.example', 'wedding', '2026-06-13', 120, '{}', '{}', '2026-1', 'Website') returning id`);
   lead = added.rows[0].id;

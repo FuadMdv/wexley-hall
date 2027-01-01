@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { NOW } from "@/lib/clock";
+import { now } from "@/lib/clock";
 import { paidSession, stripeClient, stripeIsOn } from "@/lib/server/payments";
 import { store } from "@/lib/server/store";
 
@@ -12,7 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ toke
   const sessionId = new URL(request.url).searchParams.get("session");
   if (sessionId && stripeIsOn()) {
     const paid = await stripeClient().checkout.sessions.retrieve(sessionId).then(paidSession, () => null);
-    if (paid?.token === token) await store.payDeposit(token, paid.paymentId, NOW);
+    if (paid?.token === token) await store.payDeposit(token, paid.paymentId, now());
   }
   redirect(`/hold/${encodeURIComponent(token)}`);
 }

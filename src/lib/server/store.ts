@@ -1,3 +1,6 @@
+import { companyDatabase } from "@/company/database";
+import { tableState } from "@/company/table-state";
+import { companyTables } from "@/company/tables";
 import { roomStates, spaceState } from "../availability";
 import { holdEnd, holdState, type Hold } from "../holds";
 import { database, postgresState, sharedStore } from "../shared-state";
@@ -6,20 +9,21 @@ import { takenPackages, type Approval, type Booking, type Lead, type Records } f
 import { seedRecords } from "./seed";
 
 /**
- * The only way to the data. For a real venue the same methods work on the tables in supabase/migrations.
+ * The only way to the data. For a real venue the same methods work on the tables in supabase/migrations (src/company).
  * Each change checks and writes in one step with no `await` between, so two people cannot take one date.
  * In Postgres the same promise is kept by the `room_days` primary key (see supabase/migrations).
  */
 export interface Store {
   read(): Promise<Readonly<Records>>;
-  /** False when a room was taken in the meantime. */
-  placeHold(hold: Hold, now: Date): Promise<boolean>;
+  /** Holds the rooms for a lead, and adds the lead when it is new. False when a room was taken in the meantime. */
+  placeHold(hold: Hold, now: Date, newLead?: Lead): Promise<boolean>;
   payDeposit(token: string, paymentId: string | undefined, now: Date): Promise<Hold | undefined>;
   releaseHold(id: string, now: Date): Promise<boolean>;
   markRefunded(id: string): Promise<void>;
-  /** Turns a live hold into a booking. False when the hold is no longer live. */
+  /** Turns a live hold into a booking, and marks its lead. False when the hold is no longer live. */
   bookHold(id: string, booking: Booking, now: Date): Promise<boolean>;
-  addLead(lead: Lead): Promise<void>;
+  /** False when somebody else has just taken the time of the tour. */
+  addLead(lead: Lead): Promise<boolean>;
   /** A new quote drops the approval of the old one. */
   updateLead(id: string, change: Partial<Pick<Lead, "status" | "package" | "quote">>): Promise<Lead | undefined>;
   /** False when the quote is no longer the one with this total: the answer was about another price. */
@@ -33,13 +37,19 @@ export function memoryStore(records: Records = seedRecords()): Store {
   const isFree = (hold: Hold, now: Date) =>
     spaceState(hold.package.space, roomStates(hold.package.date, takenPackages(bookings), holds.filter((h) => h.id !== hold.id), now)) === "free";
   const findHold = (id: string) => holds.find((hold) => hold.id === id);
+  const setStatus = (leadId: string, status: Lead["status"]) => {
+    const lead = leads.find((item) => item.id === leadId);
+    if (lead) lead.status = status;
+  };
 
   return {
     async read() {
       return structuredClone(records);
     },
-    async placeHold(hold, now) {
+    async placeHold(hold, now, newLead) {
       if (!isFree(hold, now)) return false;
+      if (newLead) leads.unshift(structuredClone(newLead));
+      setStatus(hold.leadId, "Holding");
       holds.push(structuredClone(hold));
       return true;
     },
@@ -68,11 +78,15 @@ export function memoryStore(records: Records = seedRecords()): Store {
       const hold = findHold(id);
       if (!hold || holdState(hold, now) !== "held") return false;
       hold.closed = "booked";
+      setStatus(hold.leadId, "Booked");
       bookings.push(structuredClone(booking));
       return true;
     },
     async addLead(lead) {
+      const { tour } = lead;
+      if (tour && leads.some((other) => other.tour?.date === tour.date && other.tour.time === tour.time)) return false;
       leads.unshift(structuredClone(lead));
+      return true;
     },
     async updateLead(id, change) {
       const lead = leads.find((item) => item.id === id);
@@ -97,9 +111,13 @@ export function memoryStore(records: Records = seedRecords()): Store {
   };
 }
 
+export const READS: (keyof Store)[] = ["read"];
+
 function openStore(): Store {
+  const venue = companyDatabase();
+  if (venue) return sharedStore(tableState(venue, companyTables), memoryStore, READS);
   const db = database();
-  return db ? sharedStore(postgresState(db, seedRecords), memoryStore, ["read"]) : memoryStore();
+  return db ? sharedStore(postgresState(db, seedRecords), memoryStore, READS) : memoryStore();
 }
 
 // The dev server reloads modules on every edit; the records should outlive that.

@@ -12,7 +12,8 @@ import { OfficeHead } from "./OfficeHead";
 export function LeadBoard({ leads, sender, isOwner }: { leads: LeadDetail[]; sender: string; isOwner: boolean }) {
   const [id, setId] = useState(leads[0]?.lead.id);
   const [isPicked, setPicked] = useState(false);
-  const chosen = leads.find(({ lead }) => lead.id === id) ?? leads[0];
+  const chosen = leads.find(({ lead }) => lead.id === id) ?? leads.at(0);
+  if (!chosen) return <OfficeHead title="No leads yet" note="A request from the website or a date held by phone shows up here." />;
   const waiting = leads.filter(({ lead }) => lead.needsReply).length;
   const { quote, approval } = chosen.drafted;
 

@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import { roomStates, spaceState } from "../availability";
-import { NOW, TODAY } from "../clock";
+import { now, today } from "../clock";
 import { dayKind, monthOf, weeksOf } from "../dates";
 import { holdState, hoursLeft, refundIsDue, type Contact, type Hold } from "../holds";
 import { DEPOSIT, type Quote } from "../pricing";
@@ -48,7 +49,7 @@ const shorten = (name: string) => name.replace(/,.*$/, "").replace(" and ", " ")
 const oneWord = (name: string, isPerson: boolean) => (isPerson && name.includes(",") ? name.replace(/,.*$/, "").split(" ").at(-1)! : name.split(/[ ,]/)[0]);
 
 const holdName = (hold: Hold, leads: Lead[]) => leads.find((lead) => lead.id === hold.leadId)?.name ?? hold.contact.name;
-const isLive = (hold: Hold) => ["held", "paying"].includes(holdState(hold, NOW));
+const isLive = (hold: Hold) => ["held", "paying"].includes(holdState(hold, now()));
 
 export async function calendarMonth(month: string, person: Person): Promise<CalendarMonth> {
   const { bookings, holds, leads } = await store.read();
@@ -67,7 +68,7 @@ export async function calendarMonth(month: string, person: Person): Promise<Cale
       })),
       ...live.filter((hold) => shown.has(hold.package.date)).map((hold): CalendarEntry => ({
         id: hold.id, kind: "hold", shortName: oneWord(holdName(hold, leads), !hold.contact.company), name: holdName(hold, leads), ...only(hold.package),
-        hoursLeft: hoursLeft(hold, NOW),
+        hoursLeft: hoursLeft(hold, now()),
       })),
     ],
     saturdays: { total: saturdays.length, booked: saturdays.filter(hallIsBooked).length },
@@ -112,7 +113,7 @@ export async function eventDetail(id: string, person: Person): Promise<EventDeta
   if (!booking) return null;
   const { name, contact, package: chosen, quote, depositPaid, startsAt, cancelled } = booking;
   return {
-    id, name, contact, package: chosen, quote, depositPaid, isPast: chosen.date < TODAY,
+    id, name, contact, package: chosen, quote, depositPaid, isPast: chosen.date < today(),
     startsAt, endsAt: addMinutes(startsAt, chosen.hours * 60), endsNextDay: minutesOf(startsAt) + chosen.hours * 60 >= 24 * 60,
     cancelledOn: cancelled?.on,
     ...(person.seesProfit && {
@@ -144,8 +145,8 @@ export type HoldRow = {
 
 const toHoldRow = (hold: Hold, leads: Lead[]): HoldRow => ({
   id: hold.id, leadId: hold.leadId, name: holdName(hold, leads), package: hold.package, total: hold.quote.total,
-  createdAt: hold.createdAt, expiresAt: hold.expiresAt, state: holdState(hold, NOW), hoursLeft: hoursLeft(hold, NOW),
-  deposit: hold.deposit, refundDue: refundIsDue(hold, NOW),
+  createdAt: hold.createdAt, expiresAt: hold.expiresAt, state: holdState(hold, now()), hoursLeft: hoursLeft(hold, now()),
+  deposit: hold.deposit, refundDue: refundIsDue(hold, now()),
 });
 
 export async function holdRows(): Promise<HoldRow[]> {
@@ -155,14 +156,14 @@ export async function holdRows(): Promise<HoldRow[]> {
 
 /** Turns a live hold into a booking with the price the customer agreed to. */
 export async function bookHold(id: string): Promise<"booked" | "ended" | "needs-approval"> {
-  const { bookings, holds, leads, settings } = await store.read();
+  const { holds, leads, settings } = await store.read();
   const hold = holds.find((item) => item.id === id);
   if (!hold || !isLive(hold)) return "ended";
   const lead = leads.find((item) => item.id === hold.leadId);
   if (lead && !mayGoOut(lead, settings)) return "needs-approval";
   const name = holdName(hold, leads);
   const booking: Booking = {
-    id: `B-${201 + bookings.length}`,
+    id: randomUUID(),
     shortName: shorten(name),
     name,
     contact: hold.contact,
@@ -171,9 +172,7 @@ export async function bookHold(id: string): Promise<"booked" | "ended" | "needs-
     startsAt: usualStart[hold.package.type],
     depositPaid: hold.deposit === "paid" ? DEPOSIT : 0,
   };
-  const done = await store.bookHold(id, booking, NOW);
-  if (done) await store.updateLead(hold.leadId, { status: "Booked" });
-  return done ? "booked" : "ended";
+  return (await store.bookHold(id, booking, now())) ? "booked" : "ended";
 }
 
 // ---------- Leads ----------
@@ -232,7 +231,7 @@ export async function leadDetails(person: Person): Promise<LeadDetail[]> {
 }
 
 function isFreeOn({ date, space }: Package, { bookings, holds }: Records) {
-  return spaceState(space, roomStates(date, takenPackages(bookings), holds, NOW)) === "free";
+  return spaceState(space, roomStates(date, takenPackages(bookings), holds, now())) === "free";
 }
 
 // ---------- Menu counts ----------
@@ -265,7 +264,7 @@ export type ProfitReport = {
 export async function profitReport(period: Period): Promise<ProfitReport> {
   const { bookings } = await store.read();
   const all = bookings
-    .filter((booking) => (booking.package.date < TODAY) === (period === "finished"))
+    .filter((booking) => (booking.package.date < today()) === (period === "finished"))
     .map(profitOf)
     .sort((a, b) => a.date.localeCompare(b.date));
   const events = all.filter((event) => event.basis !== "cancelled");

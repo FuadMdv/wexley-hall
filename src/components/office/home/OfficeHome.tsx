@@ -1,6 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import Link from "next/link";
-import { TODAY } from "@/lib/clock";
+import { greeting, today } from "@/lib/clock";
 import { longDay } from "@/lib/dates";
 import type { Home } from "@/lib/server/home";
 import type { Person } from "@/lib/server/people";
@@ -16,7 +16,7 @@ const waiting = (count: number) => (count === 0 ? "No quote waits." : count === 
 export function OfficeHome({ person, home: { evenings, quotes, holds, months } }: { person: Person; home: Home }) {
   return (
     <>
-      <OfficeHead title={`Good morning, ${person.name.split(" ")[0]}`} note={`${longDay(TODAY)}. ${waiting(quotes.length)}`}>
+      <OfficeHead title={`${greeting()}, ${person.name.split(" ")[0]}`} note={`${longDay(today())}. ${waiting(quotes.length)}`}>
         <Link className="btn btn-primary" href="/office/calendar"><CalendarDays /> Open the calendar</Link>
       </OfficeHead>
       <div className="home">

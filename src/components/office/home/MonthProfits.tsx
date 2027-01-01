@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { TODAY } from "@/lib/clock";
+import { today } from "@/lib/clock";
 import { monthName, monthOf } from "@/lib/dates";
 import { usd } from "@/lib/money";
 import type { MonthProfit } from "@/lib/server/home";
@@ -11,10 +11,10 @@ const STEP = 2_000_000;
 
 /** What the venue keeps in each month. The dashed line is the average month. */
 export function MonthProfits({ months }: { months: MonthProfit[] }) {
-  const thisMonth = monthOf(TODAY);
+  const thisMonth = monthOf(today());
   const [picked, setPicked] = useState(months.some(({ month }) => month === thisMonth) ? thisMonth : months[0]?.month);
   const top = Math.max(STEP, Math.ceil(Math.max(...months.map(({ profit }) => profit)) / STEP) * STEP);
-  const average = months.reduce((sum, { profit }) => sum + profit, 0) / months.length;
+  const average = months.reduce((sum, { profit }) => sum + profit, 0) / Math.max(1, months.length);
   const share = (cents: number) => `${(Math.max(0, cents) / top) * 100}%`;
 
   return (

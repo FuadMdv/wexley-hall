@@ -85,7 +85,7 @@ export function sharedStore<T, Store extends object>(state: SharedState<T>, open
   });
 }
 
-function connect(url: string): Db {
+export function connect(url: string): Db {
   // Outside this computer the connection is always encrypted.
   const isLocal = ["localhost", "127.0.0.1"].includes(new URL(url).hostname);
   // Supabase's pooler does not support prepared statements.

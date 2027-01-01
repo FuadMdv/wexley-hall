@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LAST_MONTH, TODAY } from "@/lib/clock";
+import { lastMonth, today } from "@/lib/clock";
 import { monthOf } from "@/lib/dates";
 import { monthOffers } from "@/lib/server/public";
 import { problem } from "@/lib/server/requests";
@@ -15,6 +15,6 @@ export async function GET(request: Request) {
   const asked = query.safeParse(Object.fromEntries(new URL(request.url).searchParams));
   if (!asked.success) return problem("Please check the month, the guests and the layout.", 400);
   const { month, guests, layout } = asked.data;
-  if (month < monthOf(TODAY) || month > LAST_MONTH) return problem("We take bookings for the next twelve months.", 400);
+  if (month < monthOf(today()) || month > lastMonth()) return problem("We take bookings for the next twelve months.", 400);
   return Response.json({ days: await monthOffers(month, guests, layout) });
 }

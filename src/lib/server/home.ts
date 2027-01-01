@@ -1,4 +1,4 @@
-import { TODAY } from "../clock";
+import { today } from "../clock";
 import { monthOf } from "../dates";
 import type { Package } from "../venue";
 import { holdRows, leadDetails, type HoldRow, type LeadDetail, type TriedQuote } from "./office";
@@ -38,7 +38,7 @@ async function liveHolds(): Promise<HoldRow[]> {
 async function profitByMonth(): Promise<MonthProfit[]> {
   const { bookings } = await store.read();
   const booked = bookings.filter((booking) => !booking.cancelled);
-  return Array.from({ length: 12 }, (_, index) => `${TODAY.slice(0, 4)}-${String(index + 1).padStart(2, "0")}`)
+  return Array.from({ length: 12 }, (_, index) => `${today().slice(0, 4)}-${String(index + 1).padStart(2, "0")}`)
     .map((month) => {
       const events = booked.filter((booking) => monthOf(booking.package.date) === month);
       return { month, events: events.length, profit: events.reduce((sum, booking) => sum + profitOf(booking).profit, 0) };
@@ -49,7 +49,7 @@ async function profitByMonth(): Promise<MonthProfit[]> {
 async function bookedEvenings(): Promise<Evening[]> {
   const { bookings } = await store.read();
   return bookings
-    .filter((booking) => booking.package.date >= TODAY && !booking.cancelled)
+    .filter((booking) => booking.package.date >= today() && !booking.cancelled)
     .sort((a, b) => a.package.date.localeCompare(b.package.date))
     .map((booking) => ({ id: booking.id, name: booking.name, package: booking.package, profit: profitOf(booking).profit }));
 }

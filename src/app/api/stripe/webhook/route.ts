@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { NOW } from "@/lib/clock";
+import { now } from "@/lib/clock";
 import { paidSession, stripeClient } from "@/lib/server/payments";
 import { problem } from "@/lib/server/requests";
 import { store } from "@/lib/server/store";
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
   if (event.type === "checkout.session.completed") {
     const paid = paidSession(event.data.object);
-    if (paid) await store.payDeposit(paid.token, paid.paymentId, NOW);
+    if (paid) await store.payDeposit(paid.token, paid.paymentId, now());
   }
   return Response.json({ received: true });
 }
