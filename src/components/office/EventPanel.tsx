@@ -2,6 +2,7 @@
 
 import type { EventDetail } from "@/lib/server/office";
 import { QuoteLedger } from "../QuoteLedger";
+import { CancelEvent } from "./CancelEvent";
 import { EventFacts } from "./EventFacts";
 import { EventMoney } from "./EventMoney";
 import { FinalCosts } from "./FinalCosts";
@@ -13,17 +14,19 @@ export function EventPanel({ id, onChanged }: { id: string; onChanged: (event: E
   if (error) return <p className="form-error" role="alert">{error}</p>;
   if (!event) return <p className="quiet">Opening the event</p>;
   const { money, account } = event;
+  const keep = (saved: EventDetail) => { setEvent(saved); onChanged(saved); };
   return (
     <div className="panel">
       <EventFacts event={event} />
       {money && <EventMoney money={money} />}
       {money && account && event.isPast && !money.costsAreFinal && (
-        <FinalCosts id={id} start={account.actuals} onSaved={(saved) => { setEvent(saved); onChanged(saved); }} />
+        <FinalCosts id={id} start={account.actuals} onSaved={keep} />
       )}
       <details>
-        <summary>What the customer pays</summary>
+        <summary>{event.cancelledOn ? "The price before it was cancelled" : "What the customer pays"}</summary>
         <QuoteLedger quote={event.quote} />
       </details>
+      {money && !event.isPast && !event.cancelledOn && <CancelEvent event={event} onCancelled={keep} />}
       <p className="quiet">{event.contact.name}, <a href={`mailto:${event.contact.email}`}>{event.contact.email}</a></p>
     </div>
   );

@@ -121,6 +121,24 @@ describe("roles", () => {
     expect(saved.money.costsAreFinal).toBe(true);
     expect(saved.account.comparison).toMatchObject({ gap: -40000, reasons: [{ key: "catering", cents: -40000 }] });
   });
+  it("cancels an event once, keeps the fee and frees the room", async () => {
+    const { POST } = await import("@/app/api/office/events/[id]/cancel/route");
+    const cancel = (id: string, body: unknown) => POST(post(body), params({ id }));
+    const { takenPackages } = await import("@/lib/server/records");
+    const taken = async () => takenPackages((await records()).bookings).length;
+    const bills = { feeKept: 200000, food: 30000, hired: 5000 };
+    const before = await taken();
+
+    cookie.person = "eli";
+    expect((await cancel("B-240", bills)).status).toBe(403);
+    cookie.person = "nora";
+    expect((await cancel("B-237", bills)).status).toBe(409); // already took place
+    expect((await cancel("B-240", { ...bills, feeKept: 90_000_00 })).status).toBe(400);
+    const saved = await (await cancel("B-240", bills)).json();
+    expect(saved).toMatchObject({ cancelledOn: "2026-06-02", money: { totalIncome: 200000, totalCosts: 35000, profit: 165000 } });
+    expect((await cancel("B-240", bills)).status).toBe(409);
+    expect(await taken()).toBe(before - 1);
+  });
 });
 
 describe("the margin floor", () => {

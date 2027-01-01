@@ -131,7 +131,7 @@ saved at a time. That is enough for a demo. A real customer gets the tables desc
 ## Limits
 
 - Leads and new bookings use the usual start time for their kind of event. Customers cannot pick one yet.
-- An event can be cancelled in the data and the database, but there is no button or route for it yet.
+- Cancelling an event says what to send back, but the refund itself is made by hand.
 - Payroll taxes on the gratuity are not counted.
 - The Stripe code follows its documentation, and the webhook signature is tested. A payment through Stripe itself has not
   been run, because the project has no keys.

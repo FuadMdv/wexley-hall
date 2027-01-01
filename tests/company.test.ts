@@ -76,6 +76,14 @@ describe("the venue's own tables", () => {
     expect(await db.query("select h.lead_id from room_days d join holds h on h.id = d.hold_id where day = $1", [day])).toEqual([{ lead_id: second.id }]);
   });
 
+  it("free the room when the office cancels an event", async () => {
+    const [{ booking_id: id }] = await db.query("select booking_id from room_days where day = '2026-11-21'");
+    expect(await openStore().cancelBooking(String(id), { on: TODAY, feeKept: 50000, food: 1200, hired: 0 })).toBe(true);
+    expect(await openStore().cancelBooking(String(id), { on: TODAY, feeKept: 0, food: 0, hired: 0 })).toBe(false);
+    expect(await db.query("select 1 from room_days where day = '2026-11-21'")).toEqual([]);
+    expect((await openStore().read()).bookings.find((booking) => booking.id === id)!.cancelled).toEqual({ on: TODAY, feeKept: 50000, food: 1200, hired: 0 });
+  });
+
   it("save the numbers after an event, and drop an approval with its quote", async () => {
     const { bookings, leads } = await openStore().read();
     const booking = bookings.find((item) => item.actuals && item.package.date < TODAY)!;

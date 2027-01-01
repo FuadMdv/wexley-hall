@@ -8,7 +8,8 @@ function reasonWords({ key, label, cents }: GapReason) {
 }
 
 /** Why the profit is what it is, in one sentence. */
-export function planStory({ isPast, account }: EventDetail) {
+export function planStory({ isPast, account, cancelledOn }: EventDetail) {
+  if (cancelledOn) return "The fee we kept, less the bills that stayed with us.";
   const comparison = account?.comparison;
   if (!comparison) return isPast ? "The final costs are not entered yet." : "This is the plan.";
   const { gap, reasons } = comparison;

@@ -46,6 +46,8 @@ export const approvalAction = z.union([
 export const marginFloorForm = z.object({ percent: z.number().int().min(0).max(60, "The floor can be 60% at most.") });
 
 const cost = z.number("Please enter a number.").int().min(0, "A cost cannot be below zero.").max(100_000_00);
+export const cancelForm = z.object({ feeKept: cost, food: cost, hired: cost });
+
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Please enter a time such as 22:30.");
 
 /** The longest shift or event the office can enter. A longer one is almost always a typing mistake. */

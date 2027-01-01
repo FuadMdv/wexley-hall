@@ -29,6 +29,8 @@ export interface Store {
   /** False when the quote is no longer the one with this total: the answer was about another price. */
   saveApproval(leadId: string, total: number, approval: Approval): Promise<boolean>;
   saveActuals(bookingId: string, actuals: Actuals): Promise<void>;
+  /** False when the event was cancelled before. */
+  cancelBooking(bookingId: string, cancelled: NonNullable<Booking["cancelled"]>): Promise<boolean>;
   setMarginFloor(percent: number): Promise<void>;
 }
 
@@ -99,6 +101,12 @@ export function memoryStore(records: Records = seedRecords()): Store {
       const lead = leads.find((item) => item.id === leadId);
       if (lead?.quote.total !== total) return false;
       lead.approval = { ...approval };
+      return true;
+    },
+    async cancelBooking(bookingId, cancelled) {
+      const booking = bookings.find((item) => item.id === bookingId);
+      if (!booking || booking.cancelled) return false;
+      booking.cancelled = { ...cancelled };
       return true;
     },
     async setMarginFloor(percent) {
