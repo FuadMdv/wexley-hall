@@ -1,6 +1,8 @@
 import type { z } from "zod";
 import { signedInPerson, type Person } from "./people";
 
+export const TOO_OFTEN = "That was a lot of requests. Please try again in ten minutes, or write to us.";
+
 export const problem = (message: string, status: number) => Response.json({ error: message }, { status });
 
 /** Checks the body against a schema. On a mistake the customer gets the first message in plain words. */

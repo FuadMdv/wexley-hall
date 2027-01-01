@@ -3,12 +3,14 @@ import { holdForm } from "@/lib/forms";
 import { placeHold } from "@/lib/server/customers";
 import { startCheckout, stripeIsOn } from "@/lib/server/payments";
 import { isDemo } from "@/lib/server/people";
-import { problem, readBody, siteAddress } from "@/lib/server/requests";
+import { problem, readBody, siteAddress, TOO_OFTEN } from "@/lib/server/requests";
 import { store } from "@/lib/server/store";
+import { isTooOften } from "@/lib/server/visit-limit";
 import { lastMonth, now, today } from "@/lib/clock";
 
 /** Keeps the date for the time it takes to pay, then sends the customer to the checkout. */
 export async function POST(request: Request) {
+  if (isTooOften(request)) return problem(TOO_OFTEN, 429);
   const body = await readBody(request, holdForm);
   if ("error" in body) return body.error;
   if (!isDemo() && !stripeIsOn()) return problem("Dates cannot be held online yet. Please write to us.", 503);

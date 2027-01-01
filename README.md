@@ -136,5 +136,6 @@ saved at a time. That is enough for a demo. A real customer gets the tables desc
 - The Stripe code follows its documentation, and the webhook signature is tested. A payment through Stripe itself has not
   been run, because the project has no keys.
 - The program sends no email. The office opens the contract draft in its own mail and attaches the contract there.
-- Anyone can keep a date for 30 minutes without paying, while the checkout is open. The website's routes need a rate limit.
+- Anyone can keep a date for 30 minutes without paying, while the checkout is open. One visitor can send six
+  forms in ten minutes, counted by each server on its own; an attack from many places needs the host's firewall.
 - Prices, costs, people and companies are invented.

@@ -47,7 +47,7 @@ export function HoldBoard({ holds }: { holds: HoldRow[] }) {
 }
 
 function stateWords(hold: HoldRow) {
-  if (hold.refundDue) return `${usd(DEPOSIT)} to send back`;
+  if (hold.refundDue) return `Return ${usd(DEPOSIT)}`;
   return { held: `${hold.hoursLeft} hours left`, paying: "Paying now", expired: "Ended", released: "Released", booked: "Booked" }[hold.state];
 }
 
